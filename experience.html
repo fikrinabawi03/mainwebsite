@@ -420,6 +420,81 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Two-Slide Architecture Styles */
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slides-viewport {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides-track {
+            display: flex;
+            width: 200vw;
+            height: 100vh;
+            height: 100dvh;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .slide-view {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex-shrink: 0;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        /* Slide 1 Initial Entry: Slide to the left animation */
+        @keyframes slideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(90px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-left-1 {
+            animation: slideInFromRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .animate-slide-left-2 {
+            animation: slideInFromRight 0.9s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .animate-slide-left-3 {
+            animation: slideInFromRight 1s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .animate-slide-left-4 {
+            animation: slideInFromRight 1.05s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Slide Indicator Pills */
+        .slide-indicator-pill {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slide-indicator-pill.active {
+            background: var(--accent);
+            color: #0d1321;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
     </style>
 </head>
 
@@ -435,110 +510,212 @@
     <!-- Heavier Grain Overlay simulating image texture -->
     <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Navigation Section -->
-    <nav id="navbar"
-        class="fixed top-0 left-0 w-full px-5 py-4 md:px-8 md:py-6 z-50 text-[0.65rem] md:text-sm font-bold tracking-widest uppercase transition-all duration-300 backdrop-blur-md bg-[#0d1321]/80 border-b border-white/5">
-        <div class="w-full flex justify-between items-center">
-            <div class="truncate flex items-center gap-3">
-                <a href="index.html"
-                    class="flex items-center gap-2 text-white hover:text-[#d4af37] transition-colors decoration-transparent"
-                    title="Return to Home">
-                    <i class="fas fa-arrow-left text-xs opacity-70"></i>
-                    <span class="tracking-widest">MUHAMAD FIKRI NABAWI</span>
-                </a>
-            </div>
+    <!-- Main Two-Slide Viewport Container -->
+    <div class="slides-viewport" id="slidesViewport">
+        <div class="slides-track" id="slidesTrack">
 
-            <!-- Desktop Links -->
-            <div class="hidden md:flex justify-end gap-6 md:gap-8 items-center truncate">
-                <a href="index.html" class="link-hover cursor-pointer text-gray-300 decoration-transparent">HOME</a>
-                <a href="experience.html" class="link-active cursor-pointer font-bold decoration-transparent">MY EXPERIENCE</a>
-                <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">SOCIALS</a>
-                <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">CONTACTS</a>
-            </div>
+            <!-- ==================== SLIDE 1: NAVBAR & HEADER ==================== -->
+            <section id="slide1" class="slide-view flex flex-col justify-between" aria-label="Slide 1: Overview & Header">
+                <!-- Slide 1 Navbar (Header Navigation) -->
+                <nav id="navbar"
+                    class="w-full px-5 py-4 md:px-8 md:py-6 z-30 text-[0.65rem] md:text-sm font-bold tracking-widest uppercase backdrop-blur-md bg-[#0d1321]/80 border-b border-white/5 animate-slide-left-1">
+                    <div class="w-full flex justify-between items-center">
+                        <div class="truncate flex items-center gap-3">
+                            <a href="index.html"
+                                class="flex items-center gap-2 text-white hover:text-[#d4af37] transition-colors decoration-transparent"
+                                title="Return to Home">
+                                <i class="fas fa-arrow-left text-xs opacity-70"></i>
+                                <span class="tracking-widest">MUHAMAD FIKRI NABAWI</span>
+                            </a>
+                        </div>
 
-            <!-- Mobile Hamburger Button (Three-line icon) -->
-            <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="hamburger-btn md:hidden">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
+                        <!-- Desktop Links -->
+                        <div class="hidden md:flex justify-end gap-6 md:gap-8 items-center truncate">
+                            <a href="index.html" class="link-hover cursor-pointer text-gray-300 decoration-transparent">HOME</a>
+                            <button type="button" onclick="goToSlide(2)" class="link-hover cursor-pointer text-[#d4af37] font-bold decoration-transparent bg-transparent border-0 p-0 text-[0.65rem] md:text-sm tracking-widest uppercase">
+                                MY EXPERIENCE <i class="fas fa-arrow-right text-[10px] ml-1"></i>
+                            </button>
+                            <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">SOCIALS</a>
+                            <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">CONTACTS</a>
+                        </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="mobile-menu-drawer md:hidden">
-            <a href="index.html" class="mobile-menu-link">
-                <i class="fas fa-home text-[#d4af37] w-5 text-center"></i>
-                <span>Home</span>
-            </a>
-            <a href="experience.html" class="mobile-menu-link active">
-                <i class="fas fa-briefcase text-[#d4af37] w-5 text-center"></i>
-                <span>My Experience</span>
-            </a>
-            <a href="index.html#slide4" class="mobile-menu-link">
-                <i class="fas fa-share-nodes text-[#d4af37] w-5 text-center"></i>
-                <span>Socials</span>
-            </a>
-            <a href="index.html#slide4" class="mobile-menu-link">
-                <i class="far fa-envelope text-[#d4af37] w-5 text-center"></i>
-                <span>Contacts</span>
-            </a>
-        </div>
-    </nav>
+                        <!-- Mobile Hamburger Button (Three-line icon) -->
+                        <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="hamburger-btn md:hidden">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                    </div>
 
-    <!-- Main Container -->
-    <main class="relative z-10 pt-28 md:pt-36 pb-24 px-5 sm:px-8 max-w-6xl mx-auto">
+                    <!-- Mobile Menu Dropdown -->
+                    <div id="mobileMenu" class="mobile-menu-drawer md:hidden">
+                        <a href="index.html" class="mobile-menu-link">
+                            <i class="fas fa-home text-[#d4af37] w-5 text-center"></i>
+                            <span>Home</span>
+                        </a>
+                        <button type="button" onclick="goToSlide(2); toggleMobileMenu(false);" class="mobile-menu-link active text-left w-full cursor-pointer">
+                            <i class="fas fa-briefcase text-[#d4af37] w-5 text-center"></i>
+                            <span>My Experience (Slide 2)</span>
+                        </button>
+                        <a href="index.html#slide4" class="mobile-menu-link">
+                            <i class="fas fa-share-nodes text-[#d4af37] w-5 text-center"></i>
+                            <span>Socials</span>
+                        </a>
+                        <a href="index.html#slide4" class="mobile-menu-link">
+                            <i class="far fa-envelope text-[#d4af37] w-5 text-center"></i>
+                            <span>Contacts</span>
+                        </a>
+                    </div>
+                </nav>
 
-        <!-- Page Header -->
-        <header class="text-center md:text-left mb-14 md:mb-20">
-            <div
-                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/20 mb-5">
-                <i class="fas fa-sparkles text-[10px]"></i>
-                <span>Journey & Milestones</span>
-            </div>
+                <!-- Slide 1 Header Hero Content -->
+                <div class="flex-1 flex flex-col justify-center px-5 sm:px-8 max-w-6xl mx-auto w-full py-8 md:py-12">
+                    <header class="text-center md:text-left">
+                        <div
+                            class="animate-slide-left-2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/20 mb-5">
+                            <i class="fas fa-sparkles text-[10px]"></i>
+                            <span>Slide 1 • Journey & Milestones</span>
+                        </div>
 
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div>
-                    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-tight">
-                        My <span class="font-serif-italic text-[#d4af37] font-semibold">Experience</span>
-                    </h1>
+                        <div class="animate-slide-left-2 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                            <div>
+                                <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-tight">
+                                    My <span class="font-serif-italic text-[#d4af37] font-semibold">Experience</span>
+                                </h1>
+                            </div>
+
+                            <div class="shrink-0 flex justify-center md:justify-end">
+                                <a href="index.html"
+                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:border-[#d4af37] hover:bg-[#d4af37]/10 transition-all">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Back to Home</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Overview Stat Cards -->
+                        <div class="animate-slide-left-3 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-8 md:mt-10">
+                            <div class="stat-card p-4 sm:p-5">
+                                <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-prescription-bottle-alt"></i></div>
+                                <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Background</div>
+                                <div class="text-base sm:text-lg font-bold text-white mt-0.5">Pharmacy</div>
+                            </div>
+                            <div class="stat-card p-4 sm:p-5">
+                                <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-dna"></i></div>
+                                <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Research Focus</div>
+                                <div class="text-base sm:text-lg font-bold text-white mt-0.5">Biotechnology Medicine</div>
+                            </div>
+                            <div class="stat-card p-4 sm:p-5">
+                                <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-code"></i></div>
+                                <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Technology</div>
+                                <div class="text-base sm:text-lg font-bold text-white mt-0.5">AI & Tech Enthusiast</div>
+                            </div>
+                            <div class="stat-card p-4 sm:p-5">
+                                <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-chart-line"></i></div>
+                                <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Exploration</div>
+                                <div class="text-base sm:text-lg font-bold text-white mt-0.5">Finance & Business</div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Interactive Advance to Slide 2 Call-to-action & Scroll Hint -->
+                    <div class="animate-slide-left-4 mt-8 md:mt-12 flex flex-col items-center justify-center text-center">
+                        <button type="button" id="btnScrollToSlide2" onclick="goToSlide(2)"
+                            class="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/[0.04] hover:bg-[#d4af37]/15 border border-white/10 hover:border-[#d4af37]/50 text-xs font-semibold uppercase tracking-widest text-gray-300 hover:text-white transition-all cursor-pointer shadow-lg hover:shadow-[#d4af37]/20">
+                            <span>Explore Experience Timeline</span>
+                            <i class="fas fa-arrow-right text-[#d4af37] group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <span class="text-[11px] uppercase tracking-widest text-gray-500 mt-2.5 flex items-center gap-1.5 opacity-80">
+                            <i class="fas fa-arrow-down text-[10px] text-[#d4af37] animate-bounce"></i> Scroll down or swipe to slide left into Slide 2
+                        </span>
+                    </div>
                 </div>
 
-                <div class="shrink-0 flex justify-center md:justify-end">
-                    <a href="index.html"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:border-[#d4af37] hover:bg-[#d4af37]/10 transition-all">
-                        <i class="fas fa-arrow-left"></i>
-                        <span>Back to Home</span>
-                    </a>
-                </div>
-            </div>
+                <div class="h-4 sm:h-6"></div>
+            </section>
 
-            <!-- Overview Stat Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-10">
-                <div class="stat-card p-4 sm:p-5">
-                    <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-prescription-bottle-alt"></i></div>
-                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Background</div>
-                    <div class="text-base sm:text-lg font-bold text-white mt-0.5">Pharmacy</div>
-                </div>
-                <div class="stat-card p-4 sm:p-5">
-                    <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-dna"></i></div>
-                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Research Focus</div>
-                    <div class="text-base sm:text-lg font-bold text-white mt-0.5">Biotechnology Medicine</div>
-                </div>
-                <div class="stat-card p-4 sm:p-5">
-                    <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-code"></i></div>
-                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Technology</div>
-                    <div class="text-base sm:text-lg font-bold text-white mt-0.5">AI & Tech Enthusiast</div>
-                </div>
-                <div class="stat-card p-4 sm:p-5">
-                    <div class="text-[#d4af37] text-xl mb-2"><i class="fas fa-chart-line"></i></div>
-                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Exploration</div>
-                    <div class="text-base sm:text-lg font-bold text-white mt-0.5">Finance & Business</div>
-                </div>
-            </div>
-        </header>
+            <!-- ==================== SLIDE 2: SECTION & EXPERIENCES LIST ==================== -->
+            <section id="slide2" class="slide-view" aria-label="Slide 2: Experience Catalog">
+                <!-- Slide 2 Top Navigation Bar -->
+                <nav id="navbarSlide2"
+                    class="sticky top-0 left-0 w-full px-5 py-4 md:px-8 md:py-5 z-40 text-[0.65rem] md:text-sm font-bold tracking-widest uppercase backdrop-blur-md bg-[#0d1321]/90 border-b border-white/5 transition-all">
+                    <div class="w-full flex justify-between items-center">
+                        <div class="truncate flex items-center gap-3">
+                            <button type="button" onclick="goToSlide(1)"
+                                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/25 hover:bg-[#d4af37]/20 transition-all text-xs font-semibold uppercase cursor-pointer"
+                                title="Return to Slide 1 (Header)">
+                                <i class="fas fa-chevron-left text-[10px]"></i>
+                                <span>Slide 1 Overview</span>
+                            </button>
+                            <a href="index.html" class="hidden sm:inline-flex items-center gap-2 text-white hover:text-[#d4af37] transition-colors decoration-transparent text-xs">
+                                <span class="tracking-widest">MUHAMAD FIKRI NABAWI</span>
+                            </a>
+                        </div>
 
-        <!-- Filters & Search Toolbar -->
-        <section aria-label="Experience filters" class="mb-10">
+                        <!-- Desktop Links in Slide 2 -->
+                        <div class="hidden md:flex justify-end gap-6 md:gap-8 items-center truncate">
+                            <a href="index.html" class="link-hover cursor-pointer text-gray-300 decoration-transparent">HOME</a>
+                            <button type="button" onclick="goToSlide(1)" class="link-hover cursor-pointer text-gray-300 uppercase font-bold decoration-transparent bg-transparent border-0 p-0 text-[0.65rem] md:text-sm tracking-widest">OVERVIEW</button>
+                            <span class="link-active font-bold decoration-transparent cursor-default">MY EXPERIENCE</span>
+                            <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">SOCIALS</a>
+                            <a href="index.html#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">CONTACTS</a>
+                        </div>
+
+                        <!-- Mobile Hamburger Button for Slide 2 -->
+                        <button id="mobileMenuBtn2" aria-label="Toggle navigation menu" aria-expanded="false" class="hamburger-btn md:hidden">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Dropdown for Slide 2 -->
+                    <div id="mobileMenu2" class="mobile-menu-drawer md:hidden">
+                        <button type="button" onclick="goToSlide(1); toggleMobileMenu2(false);" class="mobile-menu-link text-[#d4af37] w-full text-left cursor-pointer">
+                            <i class="fas fa-arrow-left text-[#d4af37] w-5 text-center"></i>
+                            <span>Return to Slide 1 (Header)</span>
+                        </button>
+                        <a href="index.html" class="mobile-menu-link">
+                            <i class="fas fa-home text-[#d4af37] w-5 text-center"></i>
+                            <span>Home</span>
+                        </a>
+                        <a href="experience.html" class="mobile-menu-link active">
+                            <i class="fas fa-briefcase text-[#d4af37] w-5 text-center"></i>
+                            <span>My Experience</span>
+                        </a>
+                        <a href="index.html#slide4" class="mobile-menu-link">
+                            <i class="fas fa-share-nodes text-[#d4af37] w-5 text-center"></i>
+                            <span>Socials</span>
+                        </a>
+                        <a href="index.html#slide4" class="mobile-menu-link">
+                            <i class="far fa-envelope text-[#d4af37] w-5 text-center"></i>
+                            <span>Contacts</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Slide 2 Main Container -->
+                <main class="relative z-10 pt-8 sm:pt-10 pb-24 px-5 sm:px-8 max-w-6xl mx-auto">
+                    <!-- Section Header inside Slide 2 -->
+                    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/10">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/20 mb-2">
+                                <i class="fas fa-layer-group text-[10px]"></i>
+                                <span>Slide 2 • Experience Catalog</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+                                Detailed <span class="font-serif-italic text-[#d4af37]">Experiences</span>
+                            </h2>
+                        </div>
+                        <button type="button" onclick="goToSlide(1)"
+                            class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-[#d4af37] transition-colors cursor-pointer self-start sm:self-end">
+                            <i class="fas fa-arrow-up text-[10px]"></i>
+                            <span>Back to Slide 1 Header</span>
+                        </button>
+                    </div>
+
+                    <!-- Filters & Search Toolbar -->
+                    <section aria-label="Experience filters" class="mb-10">
             <div
                 class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <!-- Category Buttons -->
@@ -1026,18 +1203,181 @@
                     <i class="fas fa-chevron-left text-[10px] text-[#d4af37]"></i> Back to Home
                 </a>
                 <p>© 2026 Muhamad Fikri Nabawi. All rights reserved.</p>
-                <a href="#navbar" class="hover:text-[#d4af37] transition-colors flex items-center gap-1.5">
-                    Top <i class="fas fa-arrow-up text-[10px]"></i>
-                </a>
+                <button type="button" onclick="goToSlide(1)" class="hover:text-[#d4af37] transition-colors flex items-center gap-1.5 cursor-pointer uppercase text-xs">
+                    Top (Slide 1) <i class="fas fa-arrow-up text-[10px]"></i>
+                </button>
             </div>
         </footer>
 
     </main>
+</section>
 
-    <!-- Interactive Filter & Search Script -->
+        </div>
+    </div>
+
+    <!-- Floating Slide Indicator (bottom right) -->
+    <div id="slideIndicator" class="fixed bottom-6 right-6 z-50 flex items-center gap-1.5 bg-[#0d1321]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow-2xl">
+        <button type="button" id="indicatorDot1" onclick="goToSlide(1)" class="slide-indicator-pill active px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all" title="Go to Slide 1 (Header)">
+            01 Header
+        </button>
+        <span class="text-white/20 text-xs">/</span>
+        <button type="button" id="indicatorDot2" onclick="goToSlide(2)" class="slide-indicator-pill px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase text-gray-400 hover:text-white transition-all" title="Go to Slide 2 (Experiences)">
+            02 Experiences
+        </button>
+    </div>
+
+    <!-- Interactive Two-Slide & Filter Search Script -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Mobile Menu Toggle
+            // Slide State & Elements
+            const slidesTrack = document.getElementById('slidesTrack');
+            const slide1 = document.getElementById('slide1');
+            const slide2 = document.getElementById('slide2');
+            const indicatorDot1 = document.getElementById('indicatorDot1');
+            const indicatorDot2 = document.getElementById('indicatorDot2');
+
+            let currentSlide = 1;
+            let isTransitioning = false;
+
+            // Slide Indicator Update
+            function updateIndicators(slideNum) {
+                if (indicatorDot1 && indicatorDot2) {
+                    if (slideNum === 1) {
+                        indicatorDot1.classList.add('active');
+                        indicatorDot1.classList.remove('text-gray-400');
+                        indicatorDot2.classList.remove('active');
+                        indicatorDot2.classList.add('text-gray-400');
+                    } else {
+                        indicatorDot2.classList.add('active');
+                        indicatorDot2.classList.remove('text-gray-400');
+                        indicatorDot1.classList.remove('active');
+                        indicatorDot1.classList.add('text-gray-400');
+                    }
+                }
+            }
+
+            // Animate Slide 2 Content on Entry
+            function revealSlide2Items() {
+                if (!slide2) return;
+                const items = slide2.querySelectorAll('.exp-card');
+                items.forEach((item, index) => {
+                    item.style.transitionDelay = `${Math.min(index * 0.06, 0.4)}s`;
+                    item.classList.add('active');
+                });
+            }
+
+            // Main Transition Function
+            function goToSlide(slideNum) {
+                if (isTransitioning || currentSlide === slideNum) return;
+                isTransitioning = true;
+                currentSlide = slideNum;
+
+                // Close any open mobile drawer menus
+                if (typeof toggleMobileMenu === 'function') toggleMobileMenu(false);
+                if (typeof toggleMobileMenu2 === 'function') toggleMobileMenu2(false);
+
+                if (slideNum === 1) {
+                    slidesTrack.style.transform = 'translateX(0)';
+                    updateIndicators(1);
+                    if (history.replaceState) history.replaceState(null, null, ' ');
+                } else {
+                    slidesTrack.style.transform = 'translateX(-50%)';
+                    updateIndicators(2);
+                    revealSlide2Items();
+                    if (history.replaceState) history.replaceState(null, null, '#slide2');
+                }
+
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 850);
+            }
+            window.goToSlide = goToSlide;
+
+            // Check URL hash on initial page load
+            if (window.location.hash === '#slide2' || window.location.hash === '#experiences' || window.location.hash === '#experienceList') {
+                setTimeout(() => {
+                    goToSlide(2);
+                }, 300);
+            }
+
+            // ================= Scroll Down from Slide 1 Algorithm =================
+            // 1. Mouse wheel on Slide 1
+            if (slide1) {
+                slide1.addEventListener('wheel', (e) => {
+                    if (isTransitioning) return;
+                    const atBottom = (slide1.scrollHeight <= slide1.clientHeight) || (slide1.scrollTop + slide1.clientHeight >= slide1.scrollHeight - 10);
+                    if (atBottom && e.deltaY > 15) {
+                        goToSlide(2);
+                    }
+                }, { passive: true });
+
+                // 2. Touch gesture on Slide 1
+                let touchStartY = 0;
+                let touchStartX = 0;
+
+                slide1.addEventListener('touchstart', (e) => {
+                    touchStartY = e.touches[0].clientY;
+                    touchStartX = e.touches[0].clientX;
+                }, { passive: true });
+
+                slide1.addEventListener('touchmove', (e) => {
+                    if (isTransitioning) return;
+                    const diffY = touchStartY - e.touches[0].clientY; // positive = swipe up / scroll down
+                    const diffX = touchStartX - e.touches[0].clientX; // positive = swipe left
+                    const atBottom = (slide1.scrollHeight <= slide1.clientHeight) || (slide1.scrollTop + slide1.clientHeight >= slide1.scrollHeight - 10);
+
+                    if (atBottom && (diffY > 40 || diffX > 40)) {
+                        goToSlide(2);
+                    }
+                }, { passive: true });
+            }
+
+            // ================= Scroll Up from Slide 2 Algorithm =================
+            // 1. Mouse wheel on Slide 2 (only when scrolled to the very top)
+            if (slide2) {
+                slide2.addEventListener('wheel', (e) => {
+                    if (isTransitioning) return;
+                    if (slide2.scrollTop <= 5 && e.deltaY < -25) {
+                        goToSlide(1);
+                    }
+                }, { passive: true });
+
+                // 2. Touch gesture on Slide 2 (when at top, swiping down)
+                let slide2TouchStartY = 0;
+
+                slide2.addEventListener('touchstart', (e) => {
+                    slide2TouchStartY = e.touches[0].clientY;
+                }, { passive: true });
+
+                slide2.addEventListener('touchmove', (e) => {
+                    if (isTransitioning) return;
+                    const diffY = e.touches[0].clientY - slide2TouchStartY; // positive = swipe down / scroll up
+                    if (slide2.scrollTop <= 0 && diffY > 50) {
+                        goToSlide(1);
+                    }
+                }, { passive: true });
+            }
+
+            // ================= Keyboard Navigation between Slides =================
+            document.addEventListener('keydown', (e) => {
+                if (isTransitioning) return;
+                // Ignore if user is currently typing in the search input
+                if (e.target && e.target.matches('input, textarea')) return;
+
+                if (currentSlide === 1) {
+                    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                        e.preventDefault();
+                        goToSlide(2);
+                    }
+                } else if (currentSlide === 2) {
+                    if ((e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') && slide2.scrollTop <= 5) {
+                        e.preventDefault();
+                        goToSlide(1);
+                    }
+                }
+            });
+
+            // ================= Mobile Menu Slide 1 =================
             const navbar = document.getElementById('navbar');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const mobileMenu = document.getElementById('mobileMenu');
@@ -1057,6 +1397,7 @@
                     mobileMenu.classList.remove('is-open');
                 }
             }
+            window.toggleMobileMenu = toggleMobileMenu;
 
             if (mobileMenuBtn && mobileMenu) {
                 mobileMenuBtn.addEventListener('click', (e) => {
@@ -1064,29 +1405,61 @@
                     toggleMobileMenu();
                 });
 
-                // Close menu when clicking on any mobile nav link
-                const mobileLinks = mobileMenu.querySelectorAll('a');
-                mobileLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        toggleMobileMenu(false);
-                    });
+                mobileMenu.querySelectorAll('a, button').forEach(item => {
+                    item.addEventListener('click', () => toggleMobileMenu(false));
                 });
 
-                // Close menu when clicking outside
                 document.addEventListener('click', (e) => {
-                    if (navbar && !navbar.contains(e.target)) {
-                        toggleMobileMenu(false);
-                    }
-                });
-
-                // Close menu on Escape key
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        toggleMobileMenu(false);
-                    }
+                    if (navbar && !navbar.contains(e.target)) toggleMobileMenu(false);
                 });
             }
 
+            // ================= Mobile Menu Slide 2 =================
+            const navbarSlide2 = document.getElementById('navbarSlide2');
+            const mobileMenuBtn2 = document.getElementById('mobileMenuBtn2');
+            const mobileMenu2 = document.getElementById('mobileMenu2');
+
+            function toggleMobileMenu2(forceState) {
+                if (!mobileMenuBtn2 || !mobileMenu2) return;
+                const isCurrentlyOpen = mobileMenu2.classList.contains('is-open');
+                const shouldOpen = (typeof forceState === 'boolean') ? forceState : !isCurrentlyOpen;
+
+                if (shouldOpen) {
+                    mobileMenuBtn2.classList.add('is-active');
+                    mobileMenuBtn2.setAttribute('aria-expanded', 'true');
+                    mobileMenu2.classList.add('is-open');
+                } else {
+                    mobileMenuBtn2.classList.remove('is-active');
+                    mobileMenuBtn2.setAttribute('aria-expanded', 'false');
+                    mobileMenu2.classList.remove('is-open');
+                }
+            }
+            window.toggleMobileMenu2 = toggleMobileMenu2;
+
+            if (mobileMenuBtn2 && mobileMenu2) {
+                mobileMenuBtn2.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleMobileMenu2();
+                });
+
+                mobileMenu2.querySelectorAll('a, button').forEach(item => {
+                    item.addEventListener('click', () => toggleMobileMenu2(false));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (navbarSlide2 && !navbarSlide2.contains(e.target)) toggleMobileMenu2(false);
+                });
+            }
+
+            // Global Escape key to close mobile menus
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    toggleMobileMenu(false);
+                    toggleMobileMenu2(false);
+                }
+            });
+
+            // ================= Interactive Filter & Search Logic =================
             const filterBtns = document.querySelectorAll('.filter-btn');
             const expCards = document.querySelectorAll('.exp-card');
             const searchInput = document.getElementById('searchInput');
@@ -1119,18 +1492,20 @@
 
                 // Update status text
                 if (currentCategory === 'all' && !currentSearch) {
-                    resultsCount.textContent = `Showing all ${visibleCount} experiences`;
-                    resetBtn.classList.add('hidden');
+                    if (resultsCount) resultsCount.textContent = `Showing all ${visibleCount} experiences`;
+                    if (resetBtn) resetBtn.classList.add('hidden');
                 } else {
-                    resultsCount.textContent = `Showing ${visibleCount} of ${expCards.length} experiences`;
-                    resetBtn.classList.remove('hidden');
+                    if (resultsCount) resultsCount.textContent = `Showing ${visibleCount} of ${expCards.length} experiences`;
+                    if (resetBtn) resetBtn.classList.remove('hidden');
                 }
 
                 // Show/hide empty state
-                if (visibleCount === 0) {
-                    noResults.classList.remove('hidden');
-                } else {
-                    noResults.classList.add('hidden');
+                if (noResults) {
+                    if (visibleCount === 0) {
+                        noResults.classList.remove('hidden');
+                    } else {
+                        noResults.classList.add('hidden');
+                    }
                 }
             }
 

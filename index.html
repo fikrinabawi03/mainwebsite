@@ -518,6 +518,33 @@
             transform: translateY(-8px);
             box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
         }
+
+        /* Typewriter text and cursor */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.15em;
+            vertical-align: -0.15em;
+            background-color: var(--accent);
+            margin-left: 2px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .typewriter-cursor {
+                animation: none;
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 
@@ -538,19 +565,21 @@
         class="fixed top-0 left-0 w-full px-6 py-5 md:px-8 md:py-8 z-40 text-[0.65rem] md:text-sm font-bold tracking-widest uppercase text-gray-300 transition-all duration-700">
         <div class="w-full flex justify-between items-center">
             <div class="text-white truncate">
-                <a href="index.html" class="hover:text-white decoration-transparent transition-colors">MUHAMAD FIKRI NABAWI</a>
+                <a href="index.html" class="hover:text-white decoration-transparent transition-colors">MUHAMAD FIKRI
+                    NABAWI</a>
             </div>
 
             <!-- Desktop Links -->
             <div class="hidden md:flex justify-end gap-6 md:gap-8 items-center truncate">
-                <a href="experience.html" class="link-hover cursor-pointer text-gray-300 decoration-transparent">MY EXPERIENCE</a>
+                <a href="experience.html" class="link-hover cursor-pointer text-gray-300 decoration-transparent">MY
+                    EXPERIENCE</a>
                 <a href="#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">SOCIALS</a>
-                <a href="#slide4"
-                    class="link-hover cursor-pointer text-gray-300 decoration-transparent">CONTACTS</a>
+                <a href="#slide4" class="link-hover cursor-pointer text-gray-300 decoration-transparent">CONTACTS</a>
             </div>
 
             <!-- Mobile Hamburger Button (Three-line icon) -->
-            <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="hamburger-btn md:hidden">
+            <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+                class="hamburger-btn md:hidden">
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
@@ -586,29 +615,19 @@
         </section>
 
         <!-- Slide 2 -->
-        <section class="slide">
+        <section class="slide" id="slide2">
             <div
                 class="max-w-7xl w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-20 pt-24 md:pt-16 px-6">
-                <div class="w-full md:w-5/12 flex justify-center md:justify-end">
-                    <!-- Adjusted Image Box based on reference 1 (3D Pop-out) -->
-                    <div class="portrait-container image-reveal">
-                        <div class="portrait-backdrop"></div>
-                        <img src="PicsArt_07-04-02.26.07-removebg-preview.png" alt="Muhamad Fikri Nabawi"
-                            class="portrait-img">
-                    </div>
-                </div>
                 <div class="w-full md:w-6/12 mt-4 md:mt-0 text-center md:text-left">
-                    <p class="text-xl md:text-[2.5rem] font-light leading-[1.4] text-gray-300 reveal">
-                        Nice to meet you, <span class="text-white font-medium">I am Muhamad Fikri Nabawi</span>, a
-                        person who is very enthusiastic about things that are very challenging.
+                    <p class="text-xl md:text-[2.5rem] leading-[1.4] text-gray-300 reveal font-semibold text-white">
+                        Nice to meet you,
                     </p>
-                    <p
-                        class="text-base md:text-2xl font-light leading-[1.6] text-gray-400 mt-4 md:mt-8 reveal reveal-delay-1">
-                        The challenges that he finds interesting for him are very happy to learn, and <span
-                            class="font-serif-italic text-[#d4af37]">upgrade skills</span> are about
-                        <span class="text-white font-medium">health, biotechnology, finance</span>, even <span
-                            class="text-white font-medium">technology</span> too, even though his background is <span
-                            class="font-serif-italic text-[#d4af37]">Pharmacy</span>.
+                    <p id="typewriterText"
+                        class="text-base md:text-2xl font-light leading-[1.6] text-gray-400 mt-4 md:mt-8 reveal reveal-delay-1 min-h-[5.5rem] md:min-h-[4.5rem]"
+                        aria-label="Scroll down if you are interested in discussing. or click here if you want to know me more">
+                        <span id="twPart1"></span><a id="twLink" href="experience.html"
+                            class="text-[#d4af37] font-medium underline underline-offset-4 decoration-[#d4af37]/60 hover:text-white hover:decoration-white transition-colors duration-200 cursor-pointer"></a><span
+                            id="twPart3"></span><span class="typewriter-cursor" aria-hidden="true"></span>
                     </p>
                 </div>
             </div>
@@ -761,6 +780,150 @@
 
             if (slide1 && navbar) {
                 navObserver.observe(slide1);
+            }
+
+            // Typewriter Animation for Slide 2
+            const part1Text = "Scroll down if you are interested in discussing. or ";
+            const linkText = "click here";
+            const part3Text = " if you want to know me more";
+            const totalChars = part1Text.length + linkText.length + part3Text.length;
+
+            const twPart1 = document.getElementById('twPart1');
+            const twLink = document.getElementById('twLink');
+            const twPart3 = document.getElementById('twPart3');
+            const twContainer = document.getElementById('typewriterText');
+            const slide2 = document.getElementById('slide2');
+
+            if (twPart1 && twLink && twPart3 && twContainer) {
+                const typingDuration = 3500; // Exact 3.5s duration
+                const eraseDuration = 1000;  // 1.0s smooth backspace
+                const pauseAtEnd = 2500;     // 2.5s display hold
+                const pauseAtStart = 300;    // 300ms pause before retyping
+
+                let isHovered = false;
+                let isSlideVisible = false;
+                let animationFrameId = null;
+                let timeoutId = null;
+
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                twContainer.addEventListener('mouseenter', () => { isHovered = true; });
+                twContainer.addEventListener('mouseleave', () => { isHovered = false; });
+                twLink.addEventListener('focus', () => { isHovered = true; });
+                twLink.addEventListener('blur', () => { isHovered = false; });
+
+                function renderChars(count) {
+                    if (count <= part1Text.length) {
+                        twPart1.textContent = part1Text.slice(0, count);
+                        twLink.textContent = '';
+                        twLink.style.display = 'none';
+                        twPart3.textContent = '';
+                    } else if (count <= part1Text.length + linkText.length) {
+                        twPart1.textContent = part1Text;
+                        twLink.style.display = 'inline';
+                        twLink.textContent = linkText.slice(0, count - part1Text.length);
+                        twPart3.textContent = '';
+                    } else {
+                        twPart1.textContent = part1Text;
+                        twLink.style.display = 'inline';
+                        twLink.textContent = linkText;
+                        twPart3.textContent = part3Text.slice(0, count - (part1Text.length + linkText.length));
+                    }
+                }
+
+                if (prefersReducedMotion) {
+                    renderChars(totalChars);
+                } else {
+                    function startTyping() {
+                        cancelAnimationFrame(animationFrameId);
+                        clearTimeout(timeoutId);
+
+                        const startTime = performance.now();
+
+                        function typeStep(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / typingDuration, 1);
+                            const count = Math.floor(progress * totalChars);
+
+                            renderChars(count);
+
+                            if (progress < 1) {
+                                animationFrameId = requestAnimationFrame(typeStep);
+                            } else {
+                                renderChars(totalChars);
+                                waitAndErase();
+                            }
+                        }
+
+                        animationFrameId = requestAnimationFrame(typeStep);
+                    }
+
+                    function waitAndErase() {
+                        clearTimeout(timeoutId);
+
+                        function tryErase() {
+                            if (isHovered) {
+                                timeoutId = setTimeout(tryErase, 500);
+                                return;
+                            }
+                            startErasing();
+                        }
+
+                        timeoutId = setTimeout(tryErase, pauseAtEnd);
+                    }
+
+                    function startErasing() {
+                        cancelAnimationFrame(animationFrameId);
+                        clearTimeout(timeoutId);
+
+                        const startEraseTime = performance.now();
+
+                        function eraseStep(currentTime) {
+                            if (isHovered) {
+                                waitAndErase();
+                                return;
+                            }
+
+                            const elapsed = currentTime - startEraseTime;
+                            const progress = Math.min(elapsed / eraseDuration, 1);
+                            const count = Math.floor((1 - progress) * totalChars);
+
+                            renderChars(count);
+
+                            if (progress < 1) {
+                                animationFrameId = requestAnimationFrame(eraseStep);
+                            } else {
+                                renderChars(0);
+                                timeoutId = setTimeout(() => {
+                                    if (isSlideVisible) {
+                                        startTyping();
+                                    }
+                                }, pauseAtStart);
+                            }
+                        }
+
+                        animationFrameId = requestAnimationFrame(eraseStep);
+                    }
+
+                    const slideObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                isSlideVisible = true;
+                                startTyping();
+                            } else {
+                                isSlideVisible = false;
+                                cancelAnimationFrame(animationFrameId);
+                                clearTimeout(timeoutId);
+                            }
+                        });
+                    }, { threshold: 0.2 });
+
+                    if (slide2) {
+                        slideObserver.observe(slide2);
+                    } else {
+                        slideObserver.observe(twContainer);
+                    }
+                }
             }
         });
     </script>

@@ -1,0 +1,199 @@
+/* Spotlight Carousel (Mode 1) */
+.spotlight-viewport {
+    overflow: hidden;
+    position: relative;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+.spotlight-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.spotlight-track {
+    display: flex;
+    align-items: stretch;
+    will-change: transform;
+    transition: transform 0.65s var(--ease-expo);
+}
+
+.spotlight-viewport.is-dragging .spotlight-track {
+    transition: none;
+}
+
+.spotlight-slide {
+    flex: 0 0 100%;
+    padding: 0.25rem;
+    transition:
+        opacity 0.55s var(--ease-expo),
+        transform 0.55s var(--ease-expo);
+    opacity: 0.45;
+    transform: scale(0.95);
+    will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+    .spotlight-slide {
+        flex: 0 0 76%;
+        padding: 0 0.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .spotlight-slide {
+        flex: 0 0 68%;
+    }
+}
+
+.spotlight-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.spotlight-card {
+    height: 100%;
+    background: rgba(18, 26, 46, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-hairline);
+    transition:
+        border-color 0.45s var(--ease-expo),
+        box-shadow 0.45s var(--ease-expo);
+}
+
+.spotlight-slide.is-active .spotlight-card {
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+}
+
+/* Editorial Index List Accordion (Mode 2) */
+.index-row {
+    border-bottom: 1px solid var(--border-hairline);
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.index-row:first-child {
+    border-top: 1px solid var(--border-hairline);
+}
+
+.index-row:hover,
+.index-row.is-expanded {
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom-color: rgba(212, 175, 55, 0.35);
+}
+
+.index-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+        grid-template-rows 0.45s var(--ease-expo),
+        opacity 0.35s ease;
+    opacity: 0;
+}
+
+.index-row.is-expanded .index-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.index-panel-inner {
+    overflow: hidden;
+}
+
+.index-chevron {
+    transition:
+        transform 0.35s var(--ease-expo),
+        color 0.3s ease;
+}
+
+.index-row.is-expanded .index-chevron {
+    transform: rotate(45deg);
+    color: var(--accent);
+}
+
+/* Hover Marquee Ticker inside Index Row */
+.row-marquee-wrap {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+        max-height 0.35s var(--ease-expo),
+        opacity 0.35s ease;
+}
+
+.index-row:hover .row-marquee-wrap,
+.index-row:focus-within .row-marquee-wrap {
+    max-height: 2.25rem;
+    opacity: 1;
+}
+
+.row-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1.5rem;
+    animation: skillMarquee 18s linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+}
+
+.index-row:hover .row-marquee-track,
+.index-row:focus-within .row-marquee-track {
+    animation-play-state: running;
+}
+
+@keyframes skillMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Filter & Mode Pills */
+.control-pill {
+    border: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text-body);
+    transition:
+        border-color 0.3s var(--ease-expo),
+        background-color 0.3s var(--ease-expo),
+        color 0.3s var(--ease-expo);
+    cursor: pointer;
+}
+
+.control-pill:hover {
+    border-color: var(--border-hover);
+    color: #ffffff;
+}
+
+.control-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1321;
+    font-weight: 700;
+}
+
+/* Skill Tag Pill */
+.skill-pill {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-body);
+    transition:
+        border-color 0.25s var(--ease-expo),
+        background-color 0.25s var(--ease-expo),
+        color 0.25s var(--ease-expo);
+    cursor: pointer;
+}
+
+.skill-pill:hover,
+.skill-pill.is-selected {
+    border-color: rgba(212, 175, 55, 0.55);
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--accent);
+}

@@ -1,0 +1,54 @@
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Full-Screen Menu Overlay */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background-color: var(--bg-curtain);
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-overlay.is-open {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.overlay-nav-item {
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.overlay-nav-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    text-decoration: none;
+    color: #ffffff;
+    transition:
+        color 0.3s ease,
+        transform 0.4s var(--ease-expo);
+}
+
+.overlay-nav-link:hover .overlay-link-title,
+.overlay-nav-link:focus-visible .overlay-link-title {
+    color: var(--accent);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    transform: translateX(0.75rem);
+}
+
+.overlay-link-title {
+    transition:
+        color 0.3s ease,
+        transform 0.4s var(--ease-expo);
+}

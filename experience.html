@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="css/shared/ambient-backdrop.css" />
     <link rel="stylesheet" href="css/experience/preloader.css" />
     <link rel="stylesheet" href="css/experience/motion.css" />
+    <link rel="stylesheet" href="css/experience/navbar.css" />
     <link rel="stylesheet" href="css/experience/menu-overlay.css" />
     <link rel="stylesheet" href="css/experience/pillars.css" />
     <link rel="stylesheet" href="css/experience/showcase.css" />
@@ -93,105 +94,105 @@
     <div class="editorial-rails" aria-hidden="true"></div>
 
     <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
-    <header
-      id="siteHeader"
-      class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#0d1321]/80 border-b border-white/[0.08]"
-    >
-      <div
-        class="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4"
-      >
-        <!-- Left: Back to Home & Domain Tag -->
-        <div class="flex items-center gap-4 min-w-0">
-          <a
-            href="index.html"
-            class="roll-trigger text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-white shrink-0"
-            aria-label="Back to Home - Muhamad Fikri Nabawi"
-          >
-            <span class="roll-wrap">
-              <span class="roll-layer-1"
-                ><span class="text-[#d4af37]">←</span> MUHAMAD FIKRI
-                NABAWI</span
-              >
-              <span class="roll-layer-2"
-                ><span>←</span> MUHAMAD FIKRI NABAWI</span
-              >
+    <header id="siteHeader" class="navbar-carrier">
+      <div id="navbarShell" class="navbar-shell">
+        <div class="navbar-inner">
+          <!-- Left: Back to Home & Domain Tag -->
+          <div class="flex items-center min-w-0">
+            <a
+              href="index.html"
+              class="roll-trigger text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-white shrink-0"
+              aria-label="Back to Home - Muhamad Fikri Nabawi"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1"
+                  ><span class="text-[#d4af37]">←</span> MUHAMAD FIKRI
+                  NABAWI</span
+                >
+                <span class="roll-layer-2"
+                  ><span>←</span> MUHAMAD FIKRI NABAWI</span
+                >
+              </span>
+            </a>
+            <span
+              class="nav-domain-tag hidden xl:inline-block h-3.5 w-px bg-white/10 ml-4 shrink-0"
+            ></span>
+            <span
+              class="nav-domain-tag hidden xl:inline-block font-mono text-[10px] tracking-[0.2em] uppercase text-[#6b7280] ml-4"
+            >
+              PHARMACY • BIOTECH • TECH &amp; AI
             </span>
-          </a>
-          <span class="hidden xl:inline-block h-3.5 w-px bg-white/10"></span>
-          <span
-            class="hidden xl:inline-block font-mono text-[10px] tracking-[0.2em] uppercase text-[#6b7280] truncate"
-          >
-            PHARMACY • BIOTECH • TECH & AI
-          </span>
+          </div>
+
+          <!-- Right: Desktop Roll-Up Nav + Quick Menu Trigger -->
+          <div class="flex items-center gap-4 md:gap-6 shrink-0">
+            <nav
+              id="navbarNavLinks"
+              class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.16em] uppercase"
+              aria-label="Primary Navigation"
+            >
+              <a href="index.html" class="roll-trigger text-[#d1d5db]">
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">HOME</span>
+                  <span class="roll-layer-2">HOME</span>
+                </span>
+              </a>
+              <a
+                href="#pillars"
+                data-scroll-to="#pillars"
+                class="roll-trigger text-[#d1d5db]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">PILLARS</span>
+                  <span class="roll-layer-2">PILLARS</span>
+                </span>
+              </a>
+              <a
+                href="#experiences"
+                data-scroll-to="#experiences"
+                class="roll-trigger text-[#d4af37]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">EXPERIENCES</span>
+                  <span class="roll-layer-2">EXPERIENCES</span>
+                </span>
+              </a>
+              <a
+                href="#contact"
+                data-scroll-to="#contact"
+                class="roll-trigger text-[#d1d5db]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">CONNECT</span>
+                  <span class="roll-layer-2">CONNECT</span>
+                </span>
+              </a>
+            </nav>
+
+            <!-- Tactile MENU Trigger (Mobile & Quick Overlay Trigger) -->
+            <button
+              id="menuOpenBtn"
+              type="button"
+              aria-label="Open full-screen navigation menu"
+              aria-expanded="false"
+              aria-controls="fullMenuOverlay"
+              class="roll-trigger px-3.5 py-2 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white font-mono text-[11px] font-semibold tracking-[0.18em] uppercase cursor-pointer transition-colors"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1">[ MENU ]</span>
+                <span class="roll-layer-2">[ MENU ]</span>
+              </span>
+            </button>
+          </div>
         </div>
 
-        <!-- Right: Desktop Roll-Up Nav + Quick Menu Trigger -->
-        <div class="flex items-center gap-6 md:gap-8">
-          <nav
-            class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.16em] uppercase"
-            aria-label="Primary Navigation"
-          >
-            <a href="index.html" class="roll-trigger text-[#d1d5db]">
-              <span class="roll-wrap">
-                <span class="roll-layer-1">HOME</span>
-                <span class="roll-layer-2">HOME</span>
-              </span>
-            </a>
-            <a
-              href="#pillars"
-              data-scroll-to="#pillars"
-              class="roll-trigger text-[#d1d5db]"
-            >
-              <span class="roll-wrap">
-                <span class="roll-layer-1">PILLARS</span>
-                <span class="roll-layer-2">PILLARS</span>
-              </span>
-            </a>
-            <a
-              href="#experiences"
-              data-scroll-to="#experiences"
-              class="roll-trigger text-[#d4af37]"
-            >
-              <span class="roll-wrap">
-                <span class="roll-layer-1">EXPERIENCES</span>
-                <span class="roll-layer-2">EXPERIENCES</span>
-              </span>
-            </a>
-            <a
-              href="#contact"
-              data-scroll-to="#contact"
-              class="roll-trigger text-[#d1d5db]"
-            >
-              <span class="roll-wrap">
-                <span class="roll-layer-1">CONNECT</span>
-                <span class="roll-layer-2">CONNECT</span>
-              </span>
-            </a>
-          </nav>
-
-          <!-- Tactile MENU Trigger (Mobile & Quick Overlay Trigger) -->
-          <button
-            id="menuOpenBtn"
-            type="button"
-            aria-label="Open full-screen navigation menu"
-            aria-expanded="false"
-            aria-controls="fullMenuOverlay"
-            class="roll-trigger px-3.5 py-2 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white font-mono text-[11px] font-semibold tracking-[0.18em] uppercase cursor-pointer transition-colors"
-          >
-            <span class="roll-wrap">
-              <span class="roll-layer-1">[ MENU ]</span>
-              <span class="roll-layer-2">[ MENU ]</span>
-            </span>
-          </button>
+        <!-- Live Top Scroll Progress Hairline -->
+        <div class="navbar-progress-track">
+          <div
+            id="scrollProgressBar"
+            class="h-full bg-[#d4af37] origin-left scale-x-0 will-change-transform"
+          ></div>
         </div>
-      </div>
-
-      <!-- Live Top Scroll Progress Hairline -->
-      <div class="w-full h-[1px] bg-transparent overflow-hidden">
-        <div
-          id="scrollProgressBar"
-          class="h-full bg-[#d4af37] origin-left scale-x-0 will-change-transform"
-        ></div>
       </div>
     </header>
 
@@ -379,7 +380,7 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="top" class="relative z-10">
+    <main id="top" class="relative z-10 pt-16 md:pt-20">
       <!-- ==================== EDITORIAL HERO & METADATA STRIP ==================== -->
       <section
         class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24"
@@ -1021,6 +1022,7 @@
     <script src="js/experience/lenis-setup.js" defer></script>
     <script src="js/experience/showcase-motion.js" defer></script>
     <script src="js/experience/scroll-motion.js" defer></script>
+    <script src="js/experience/navbar.js" defer></script>
     <script src="js/experience/menu-overlay.js" defer></script>
     <script src="js/experience/showcase-state.js" defer></script>
     <script src="js/experience/spotlight-carousel.js" defer></script>

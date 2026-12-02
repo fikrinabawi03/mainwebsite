@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
     app.motion.initSmoothScroll();
     app.motion.initPillarSpotlight();
 
-    // 3. Full-Screen Menu Overlay & Anchor Smooth Scrolling
+    // 3. Floating Scroll Navbar, Full-Screen Menu Overlay & Anchor Smooth Scrolling
+    app.navbar.init();
     app.menu.init();
 
     document.querySelectorAll('[data-scroll-to]').forEach((link) => {

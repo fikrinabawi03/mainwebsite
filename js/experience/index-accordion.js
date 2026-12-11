@@ -1,25 +1,28 @@
 (() => {
-    const app = (window.ExperienceApp = window.ExperienceApp || {});
+  const app = (window.ExperienceApp = window.ExperienceApp || {});
 
-    function renderIndexList(items) {
-        const indexList = document.getElementById('indexList');
-        if (!indexList) return;
-        indexList.innerHTML = '';
+  function renderIndexList(items) {
+    const indexList = document.getElementById("indexList");
+    if (!indexList) return;
+    indexList.innerHTML = "";
 
-        const { getState, renderSkillButtons, renderExternalLink } = app.showcase;
-        const state = getState();
+    const { getState, renderSkillButtons, renderExternalLink } = app.showcase;
+    const state = getState();
 
-        items.forEach((item) => {
-            const isExpanded = state.expandedIds.has(item.id);
-            const row = document.createElement('article');
-            row.className = `index-row exp-index-row ${isExpanded ? 'is-expanded' : ''}`;
+    items.forEach((item) => {
+      const isExpanded = state.expandedIds.has(item.id);
+      const row = document.createElement("article");
+      row.className = `index-row exp-index-row ${isExpanded ? "is-expanded" : ""}`;
 
-            const marqueeContent = item.skills
-                .map((s) => `<span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">• ${s}</span>`)
-                .join('');
+      const marqueeContent = item.skills
+        .map(
+          (s) =>
+            `<span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#d4af37]">• ${s}</span>`,
+        )
+        .join("");
 
-            row.innerHTML = `
-                <button type="button" aria-expanded="${isExpanded ? 'true' : 'false'}"
+      row.innerHTML = `
+                <button type="button" aria-expanded="${isExpanded ? "true" : "false"}"
                     class="w-full text-left py-6 px-3 sm:px-5 flex flex-col gap-3 cursor-pointer focus-visible:outline-none">
                     <div class="grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-3 md:gap-4 w-full">
                         <div class="md:col-span-1 font-mono text-sm font-bold text-[#d4af37]">
@@ -69,17 +72,19 @@
 
                             <div class="p-4 sm:p-5 bg-white/[0.02] border border-white/[0.06]">
                                 <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280] mb-3">
-                                    [ KEY CONTRIBUTIONS ]
+                                    [ KEY ROLES ]
                                 </div>
                                 <ul class="space-y-2 text-xs sm:text-sm text-[#d1d5db]">
                                     ${item.contributions
-                                        .map(
-                                            (c) => `<li class="exp-contrib-item flex items-start gap-2.5">
+                                      .map(
+                                        (
+                                          c,
+                                        ) => `<li class="exp-contrib-item flex items-start gap-2.5">
                                                 <i class="fas fa-check text-[#d4af37] text-[11px] mt-1 shrink-0"></i>
                                                 <span>${c}</span>
-                                            </li>`
-                                        )
-                                        .join('')}
+                                            </li>`,
+                                      )
+                                      .join("")}
                                 </ul>
                             </div>
 
@@ -94,26 +99,26 @@
                 </div>
             `;
 
-            const toggleBtn = row.querySelector('button[aria-expanded]');
-            toggleBtn.addEventListener('click', () => {
-                if (state.expandedIds.has(item.id)) {
-                    state.expandedIds.delete(item.id);
-                    row.classList.remove('is-expanded');
-                    toggleBtn.setAttribute('aria-expanded', 'false');
-                } else {
-                    state.expandedIds.add(item.id);
-                    row.classList.add('is-expanded');
-                    toggleBtn.setAttribute('aria-expanded', 'true');
-                    app.motion.animateAccordionContribs(row);
-                }
-                app.motion.syncScrollEngines();
-                setTimeout(app.motion.syncScrollEngines, 460);
-            });
+      const toggleBtn = row.querySelector("button[aria-expanded]");
+      toggleBtn.addEventListener("click", () => {
+        if (state.expandedIds.has(item.id)) {
+          state.expandedIds.delete(item.id);
+          row.classList.remove("is-expanded");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        } else {
+          state.expandedIds.add(item.id);
+          row.classList.add("is-expanded");
+          toggleBtn.setAttribute("aria-expanded", "true");
+          app.motion.animateAccordionContribs(row);
+        }
+        app.motion.syncScrollEngines();
+        setTimeout(app.motion.syncScrollEngines, 460);
+      });
 
-            indexList.appendChild(row);
-        });
-    }
+      indexList.appendChild(row);
+    });
+  }
 
-    app.showcase = app.showcase || {};
-    app.showcase.renderIndexList = renderIndexList;
+  app.showcase = app.showcase || {};
+  app.showcase.renderIndexList = renderIndexList;
 })();

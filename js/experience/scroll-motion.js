@@ -8,11 +8,7 @@
             hasScrollTrigger,
             getLenis,
             syncScrollEngines,
-            initIndexBatchTriggers,
-            animateActiveSpotlightCard,
             forceAllRevealsVisible,
-            hasSpotlightEntered,
-            markSpotlightEntered,
         } = app.motion;
 
         if (prefersReducedMotion || !hasGsap) {
@@ -21,21 +17,14 @@
             return;
         }
 
-        const spotlightTrack = document.getElementById('spotlightTrack');
-        const activeSlideIndex = app.showcase ? app.showcase.getState().activeSlide : 0;
-
         // Pre-set initial offscreen states before preloader lifts
         const heroReveals = document.querySelectorAll('.hero-reveal');
         const heroMetaBar = document.getElementById('heroMetaBar');
         const heroCtas = document.querySelectorAll('.hero-cta-stagger');
-        const heroYearStart = document.getElementById('heroYearStart');
-        const heroYearEnd = document.getElementById('heroYearEnd');
 
         gsap.set(heroReveals, { yPercent: 110, rotation: 1.5, opacity: 0 });
         if (heroMetaBar) gsap.set(heroMetaBar, { y: 18, opacity: 0 });
         if (heroCtas.length) gsap.set(heroCtas, { y: 22, opacity: 0 });
-        app.odometer.set(heroYearStart, '2000');
-        app.odometer.set(heroYearEnd, '2000');
 
         const pillarsTopHairline = document.getElementById('pillarsTopHairline');
         const pillarReveals = document.querySelectorAll('.pillar-reveal');
@@ -51,12 +40,17 @@
 
         const expTitleReveal = document.querySelectorAll('.exp-title-reveal');
         const expHeaderStagger = document.querySelectorAll('.exp-header-stagger');
+        const worksTitleStage = document.getElementById('worksTitleStage');
+        const worksTrack = document.getElementById('worksTrack');
+        const worksDetailsSwap = document.getElementById('worksDetailsSwap');
+
         if (expTitleReveal.length) gsap.set(expTitleReveal, { yPercent: 110, rotation: 1.5, opacity: 0 });
         if (expHeaderStagger.length) gsap.set(expHeaderStagger, { y: 26, opacity: 0 });
-        const initialActiveSpotlight = spotlightTrack ? spotlightTrack.children[activeSlideIndex] : null;
-        if (initialActiveSpotlight) {
-            gsap.set(initialActiveSpotlight.querySelectorAll('[data-spotlight-stagger]'), { y: 18, opacity: 0 });
+        if (worksTitleStage) gsap.set(worksTitleStage, { y: 28, opacity: 0 });
+        if (worksTrack) {
+            gsap.set(worksTrack.querySelectorAll('.works-slide'), { y: 48, opacity: 0 });
         }
+        if (worksDetailsSwap) gsap.set(worksDetailsSwap, { y: 20, opacity: 0 });
 
         const footerReveals = document.querySelectorAll('.footer-reveal');
         const footerCards = document.querySelectorAll('.footer-card-stagger');
@@ -76,17 +70,7 @@
             if (heroMetaBar) {
                 heroTl.to(
                     heroMetaBar,
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.7,
-                        ease: 'power3.out',
-                        clearProps: 'transform',
-                        onStart: () => {
-                            app.odometer.set(heroYearStart, '2022');
-                            app.odometer.set(heroYearEnd, '2026');
-                        },
-                    },
+                    { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform' },
                     0.18
                 );
             }
@@ -159,24 +143,12 @@
                     { y: 0, opacity: 1, duration: 0.75, stagger: 0.14, ease: 'power3.out', clearProps: 'transform' },
                     0.24
                 );
-
-                pillarCards.forEach((card, idx) => {
-                    const odo = card.querySelector('.pillar-odo');
-                    if (odo) {
-                        pillarsTl.call(
-                            () => {
-                                app.odometer.set(odo, odo.getAttribute('data-target') || '01');
-                            },
-                            [],
-                            0.24 + idx * 0.14
-                        );
-                    }
-                });
             }
 
+            // Selected Experiences (#experiences) — Single-Run Viewport Entrance (Title + Cards Stagger)
             if (document.getElementById('experiences')) {
                 const expTl = gsap.timeline({
-                    scrollTrigger: { trigger: '#experiences', start: 'top 85%', once: true },
+                    scrollTrigger: { trigger: '#experiences', start: 'top 82%', once: true },
                 });
 
                 if (expTitleReveal.length) {
@@ -189,26 +161,37 @@
                 if (expHeaderStagger.length) {
                     expTl.to(
                         expHeaderStagger,
-                        { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' },
-                        0.1
+                        { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, ease: 'power3.out', clearProps: 'transform' },
+                        0.08
                     );
                 }
-                expTl.call(
-                    () => {
-                        const mode = app.showcase ? app.showcase.getState().layoutMode : 'spotlight';
-                        if (mode === 'spotlight' && !hasSpotlightEntered()) {
-                            markSpotlightEntered();
-                            animateActiveSpotlightCard();
-                        }
-                    },
-                    [],
-                    0.28
-                );
+                if (worksTitleStage) {
+                    expTl.to(
+                        worksTitleStage,
+                        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', clearProps: 'transform' },
+                        0.18
+                    );
+                }
+                if (worksTrack) {
+                    const slides = worksTrack.querySelectorAll('.works-slide');
+                    if (slides.length) {
+                        expTl.to(
+                            slides,
+                            { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' },
+                            0.24
+                        );
+                    }
+                }
+                if (worksDetailsSwap) {
+                    expTl.to(
+                        worksDetailsSwap,
+                        { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform' },
+                        0.36
+                    );
+                }
             }
 
-            if (app.showcase && app.showcase.getState().layoutMode === 'index') {
-                initIndexBatchTriggers();
-            }
+            app.odometer.initScrollTriggers(hasScrollTrigger, prefersReducedMotion);
 
             if (document.getElementById('contact')) {
                 const footerTl = gsap.timeline({
@@ -271,12 +254,15 @@
             }
         }
 
+        // Preloader Curtain: 100% -> 0% countdown over 5.5s
         const preloader = document.getElementById('preloader');
         const preloaderOdo = document.getElementById('preloaderOdo');
         const preloaderBar = document.getElementById('preloaderBar');
 
         if (preloader && preloaderOdo && preloaderBar) {
-            const counter = { val: 0 };
+            const counter = { val: 100 };
+            app.odometer.set(preloaderOdo, '100', true);
+
             const tl = gsap.timeline({
                 onComplete: () => {
                     document.body.classList.remove('is-preloading');
@@ -289,18 +275,18 @@
             tl.to(
                 counter,
                 {
-                    val: 100,
-                    duration: 0.75,
-                    ease: 'power2.inOut',
+                    val: 0,
+                    duration: 5.5,
+                    ease: 'none',
                     onUpdate: () => {
-                        const padded = String(Math.round(counter.val)).padStart(3, '0');
-                        app.odometer.set(preloaderOdo, padded);
+                        const padded = String(Math.max(0, Math.round(counter.val))).padStart(3, '0');
+                        app.odometer.set(preloaderOdo, padded, true);
                     },
                 },
                 0
             )
-                .to(preloaderBar, { scaleX: 1, duration: 0.75, ease: 'power2.inOut' }, 0)
-                .to(preloader, { yPercent: -100, duration: 0.65, ease: 'expo.inOut' }, '+=0.05');
+                .fromTo(preloaderBar, { scaleX: 1 }, { scaleX: 0, duration: 5.5, ease: 'none' }, 0)
+                .to(preloader, { yPercent: -100, duration: 0.65, ease: 'expo.inOut' }, '+=0.08');
         } else {
             document.body.classList.remove('is-preloading');
             playHeroEntrance();

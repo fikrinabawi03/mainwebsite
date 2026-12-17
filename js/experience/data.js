@@ -1,6 +1,14 @@
 (() => {
   const app = (window.ExperienceApp = window.ExperienceApp || {});
 
+  /**
+   * Experience dataset powering the "Selected Experiences" carousel and detail panel.
+   *
+   * COVER IMAGES:
+   * - Replace `image: null` with a relative path (e.g., "assets/bloghealth.jpg") or URL.
+   * - Recommended aspect ratio: 16:10 landscape (e.g., 1280x800 or 1600x1000).
+   * - When `image` is null, the card renders an editorial category-tinted placeholder.
+   */
   app.EXPERIENCES = [
     {
       id: 1,
@@ -8,89 +16,120 @@
       category: "biotech",
       categoryLabel: "Biotechnology",
       badgeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+      shortTitle: "BlogHealth",
+      image: null,
       period: "2023 — Present",
+      periodStart: "2023",
+      periodEnd: "Present",
       role: "Blogger of Biotecnology",
       organization: "BlogHealth",
       sector: "Independent Scientific Platform",
+      displayOrg: "BlogHealth",
       externalUrl: "https://bloghealthd.netlify.app/",
       externalLabel: "Visit Blog ↗",
       summary:
         "Founded and developed <strong>BlogHealth</strong>, an educational biotechnology and health platform dedicated to dissecting modern medical breakthroughs, personalized pharmacogenomics, and cellular biology innovations.",
       contributions: [
-        "Synthesized research on biopharmaceuticals, monoclonal antibodies, and RNA-based therapeutic delivery systems into accessible, high-impact articles.",
-        "Connected scientific pharmacy principles with current biotechnology frontiers to educate aspiring healthcare professionals.",
-        'Engineered and published the platform at <code class="text-white bg-white/10 px-1.5 py-0.5 font-mono text-[11px]">bloghealthd.netlify.app</code> with responsive, high-performance UI.',
+        "Creating a Blogs platform, with an emphasis on subjects such as molecular biology and bioinformatics",
       ],
       skills: [
-        "Biotechnology",
-        "Genomics",
+        "Molecular Biology",
+        "Biotechnology Medicine",
         "Scientific Writing",
-        "Health Innovation",
+        "Bioinformatics",
+        "Blog Health",
       ],
       keywords:
-        "biotechnology health genomics articles research blog writing biopharmaceuticals bloghealth",
+        "biotechnology health genomics articles research blog writing bioinformatics bloghealth",
     },
     {
       id: 2,
       index: "02",
-      category: "pharmacy",
-      categoryLabel: "Pharmacy & Healthcare",
+      category: "biotech",
+      categoryLabel: "Bioinformatics Research",
       badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-      period: "2023 — Present",
-      role: "Clinical & Community Pharmacy Practice",
-      organization: "Pharmaceutical Care Services",
-      sector: "Healthcare Sector",
-      externalUrl: null,
-      externalLabel: null,
+      shortTitle: "ChemRxiv",
+      image: null,
+      period: "2025 — 2026",
+      periodStart: "2025",
+      periodEnd: "2026",
+      role: "Bioinformatics researcher",
+      organization: "",
+      sector: "",
+      displayOrg: "ChemRxiv Preprint",
+      externalUrl:
+        "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013186/v1",
+      externalLabel: "Visit Preprints ↗",
       summary:
-        "Hands-on clinical pharmacy engagement focusing on rational drug use, prescription analysis, patient therapeutic counseling, and formulation quality control.",
+        "Conducting bioinformatics research that is concentrated on the development of vaccines and is analyzed at the molecular level using computational methods.",
       contributions: [
-        "Reviewed medical prescriptions for drug interactions, dose suitability, contraindications, and patient compliance protocols.",
-        "Conducted interactive patient counseling sessions, clarifying dosage regimens, potential adverse reactions, and lifestyle recommendations.",
-        "Implemented Good Pharmacy Practice (GPP) standards in drug inventory handling, proper storage conditions, and cold-chain management.",
+        "Identifying antigenicity using the Vaxijen tool.",
+        "Identifying antigenic epitopes for HLA class II using the IEDB tool.",
+        "Reconstructing molecular structures using the PEP-FOLD and AlphaFold tools.",
+        "Performing molecular docking simulations using the ClusPro tool, and identifying molecular interactions using the LigPlot and PDBSum tools",
       ],
       skills: [
-        "Clinical Pharmacy",
-        "Pharmacology",
-        "Patient Counseling",
-        "Good Pharmacy Practice",
+        "Bioinformatics",
+        "Researcher",
+        "Molecular Biology",
+        "Computational Biology",
+        "Structure-Based Drug Design",
+        "Vaccine Development",
       ],
       keywords:
-        "pharmacy clinical healthcare patient care pharmacology compounding dispensing hospital counseling",
+        "Bioinformatics Researcher Molecular Biology Computational Biology Structure-Based Drug Design Vaccine Development",
     },
     {
       id: 3,
       index: "03",
       category: "tech",
-      categoryLabel: "Technology & Web",
+      categoryLabel: "Technology & Artificial Intelligence",
       badgeClass: "border-purple-500/30 bg-purple-500/10 text-purple-300",
-      period: "2023 — Present",
-      role: "Front-End & Digital Solutions Development",
-      organization: "Interactive Web & UI/UX",
+      shortTitle: "AI × Biology",
+      image: null,
+      period: "Present",
+      periodStart: "Present",
+      periodEnd: "",
+      role: "Artificial Intelligence for Biologist",
+      organization: "",
       sector: "Self-Directed & Applied Projects",
+      displayOrg: "Self-Directed",
       externalUrl: null,
       externalLabel: null,
       summary:
-        "Actively upgrading technical skills by developing modern web applications, interactive visual interfaces, and exploring the intersection of digital technology with health sciences.",
+        "Actively engaging in training to improve one's skills and knowledge in Deep Learning, Machine Learning, and Artificial Intelligence, with the objective of creating models for bioinformatics-related tools.",
       contributions: [
-        "Engineered custom responsive interfaces utilizing Vanilla CSS, Tailwind CSS, modern JavaScript, and CSS animation techniques.",
-        "Integrated high-end design aesthetics including dynamic SVG noise filters, smooth scroll snap, glassmorphism, and accessible layouts.",
-        "Continuously exploring data analysis tools and web APIs to prepare for upcoming health-tech and financial analytical applications.",
+        "Understanding the Python programming language as a foundation for building Machine Learning models.",
+        "Understanding the Deep Learning and Neural Network concepts.",
+        "Understand the basics of Machine Learning models.",
       ],
-      skills: ["JavaScript", "Tailwind CSS", "UI/UX Design", "Responsive Web"],
+      skills: [
+        "Python",
+        "Deep Learning",
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Data Science",
+        "Data Analysis",
+        "Bioinformatics",
+      ],
       keywords:
-        "technology web frontend development html css javascript tailwind digital health programming",
+        "Deep Learning Machine Learning Artificial Intelligence Data Science Data Analysis Bioinformatics",
     },
     {
       id: 4,
       index: "04",
       category: "pharmacy",
-      categoryLabel: "Pharmacy & Healthcare",
+      categoryLabel: "Technology of Pharmacy",
       badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-      period: "2022 — 2024",
-      role: "Pharmaceutical Analysis & Laboratory Research",
+      shortTitle: "Pharma Lab",
+      image: null,
+      period: "2021 — 2026",
+      periodStart: "2021",
+      periodEnd: "2026",
+      role: "Pharmaceutical & Laboratory Research",
       organization: "Pharmaceutical Laboratory",
-      sector: "Academic & Research Setting",
+      sector: "",
+      displayOrg: "Pharmaceutical Lab",
       externalUrl: null,
       externalLabel: null,
       summary:
@@ -108,28 +147,6 @@
       ],
       keywords:
         "laboratory pharmaceutical formulation analysis chemistry spectrophotometry quality control assays",
-    },
-    {
-      id: 5,
-      index: "06",
-      category: "pharmacy",
-      categoryLabel: "Pharmacy & Healthcare",
-      badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-      period: "2022 — 2023",
-      role: "Public Health Outreach & Organizational Leadership",
-      organization: "Pharmacy Student Association",
-      sector: "Program & Community Affairs",
-      externalUrl: null,
-      externalLabel: null,
-      summary:
-        "Coordinated community wellness initiatives, health screening camps, and scientific knowledge-sharing seminars focused on preventive healthcare.",
-      contributions: [
-        "Spearheaded cross-functional student teams to execute public health checkups (blood pressure, blood glucose, cholesterol screening).",
-        "Delivered informative community presentations about antimicrobial resistance (AMR) and antibiotic misuse prevention.",
-      ],
-      skills: ["Public Health", "Team Leadership", "Health Education"],
-      keywords:
-        "leadership public health organization pharmacy student association event community outreach communication",
     },
   ];
 })();

@@ -89,10 +89,11 @@
     const worksTrack = document.getElementById("worksTrack");
 
     if (expTitleReveal.length)
-      gsap.set(expTitleReveal, { yPercent: 110, rotation: 1.5, opacity: 0 });
+      gsap.set(expTitleReveal, { y: 50, opacity: 0, filter: "blur(14px)" });
     if (expHeaderStagger.length)
-      gsap.set(expHeaderStagger, { y: 26, opacity: 0 });
-    if (worksTitleStage) gsap.set(worksTitleStage, { y: 28, opacity: 0 });
+      gsap.set(expHeaderStagger, { y: 50, opacity: 0, filter: "blur(14px)" });
+    if (worksTitleStage)
+      gsap.set(worksTitleStage, { y: 50, opacity: 0, filter: "blur(14px)" });
     if (worksTrack) {
       gsap.set(worksTrack.querySelectorAll(".works-slide"), {
         y: 48,
@@ -100,13 +101,44 @@
       });
     }
 
+    // Animasi ulang keterangan jumlah experience setiap kali filter berubah
+    const filterStatus = document.getElementById("filterStatusText");
+    if (filterStatus) {
+      let lastStatus = filterStatus.textContent.trim();
+      new MutationObserver(() => {
+        const nextStatus = filterStatus.textContent.trim();
+        if (nextStatus === lastStatus) return;
+        lastStatus = nextStatus;
+        gsap.fromTo(
+          filterStatus,
+          { display: "inline-block", y: 16, opacity: 0, filter: "blur(8px)" },
+          {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.8,
+            ease: "power3.out",
+            overwrite: true,
+            clearProps: "transform,filter,display",
+          },
+        );
+      }).observe(filterStatus, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
+
     const footerReveals = document.querySelectorAll(".footer-reveal");
     const footerCards = document.querySelectorAll(".footer-card-stagger");
     const footerMetaBar = document.getElementById("footerMetaBar");
-    if (footerReveals.length)
-      gsap.set(footerReveals, { yPercent: 110, rotation: 1.5, opacity: 0 });
-    if (footerCards.length) gsap.set(footerCards, { y: 30, opacity: 0 });
-    if (footerMetaBar) gsap.set(footerMetaBar, { y: 18, opacity: 0 });
+    const footerItems = [
+      ...footerReveals,
+      ...footerCards,
+      footerMetaBar,
+    ].filter(Boolean);
+    if (footerItems.length)
+      gsap.set(footerItems, { y: 50, opacity: 0, filter: "blur(14px)" });
 
     function playHeroEntrance() {
       const heroTl = gsap.timeline();
@@ -208,34 +240,6 @@
             0,
           );
         }
-        if (pillarReveals.length) {
-          pillarsTl.to(
-            pillarReveals,
-            {
-              y: 0,
-              opacity: 1,
-              filter: "blur(0px)",
-              duration: 1.4,
-              stagger: 0.12,
-              ease: "power3.out",
-              clearProps: "transform,filter",
-            },
-            0.08,
-          );
-        }
-        if (pillarFade.length) {
-          pillarsTl.to(
-            pillarFade,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.7,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0.16,
-          );
-        }
         if (pillarLines.length) {
           pillarsTl.to(
             pillarLines,
@@ -243,19 +247,6 @@
             0.22,
           );
         }
-        pillarsTl.to(
-          canStack ? firstCard : pillarCards,
-          {
-            y: 0,
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 1.4,
-            ease: "power3.out",
-            clearProps: "transform,filter",
-          },
-          0.24,
-        );
-
         if (canStack) {
           let counted = false;
           gsap
@@ -296,47 +287,6 @@
           },
         });
 
-        if (expTitleReveal.length) {
-          expTl.to(
-            expTitleReveal,
-            {
-              yPercent: 0,
-              rotation: 0,
-              opacity: 1,
-              duration: 0.85,
-              ease: "power4.out",
-              clearProps: "transform",
-            },
-            0,
-          );
-        }
-        if (expHeaderStagger.length) {
-          expTl.to(
-            expHeaderStagger,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.65,
-              stagger: 0.07,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0.08,
-          );
-        }
-        if (worksTitleStage) {
-          expTl.to(
-            worksTitleStage,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.75,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0.18,
-          );
-        }
         if (worksTrack) {
           const slides = worksTrack.querySelectorAll(".works-slide");
           if (slides.length) {
@@ -358,72 +308,76 @@
 
       app.odometer.initScrollTriggers(hasScrollTrigger, prefersReducedMotion);
 
-      if (document.getElementById("contact")) {
-        const footerTl = gsap.timeline({
-          scrollTrigger: { trigger: "#contact", start: "top 88%", once: true },
+      // Animasi slide up + blur yang terulang setiap elemen masuk layar lagi
+      function replayReveal(
+        el,
+        {
+          delay = 0,
+          trigger = el,
+          start = "top 95%",
+          end = "bottom 5%",
+          playOnEnter = true,
+        } = {},
+      ) {
+        if (!el) return;
+        const tween = gsap.fromTo(
+          el,
+          { y: 50, opacity: 0, filter: "blur(14px)" },
+          {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 1.4,
+            delay,
+            ease: "power3.out",
+            paused: true,
+            immediateRender: false,
+          },
+        );
+        const replay = () => tween.restart(true);
+        const reset = () => tween.pause(0);
+        ScrollTrigger.create({
+          trigger,
+          start,
+          end,
+          onEnter: playOnEnter ? replay : undefined,
+          onEnterBack: replay,
+          onLeave: reset,
+          onLeaveBack: reset,
         });
-
-        if (footerReveals.length) {
-          footerTl.to(
-            footerReveals,
-            {
-              yPercent: 0,
-              rotation: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.1,
-              ease: "power4.out",
-              clearProps: "transform",
-            },
-            0,
-          );
-        }
-        if (footerCards.length) {
-          footerTl.to(
-            footerCards,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.7,
-              stagger: 0.1,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0.2,
-          );
-        }
-        if (footerMetaBar) {
-          footerTl.to(
-            footerMetaBar,
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.65,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0.36,
-          );
-        }
       }
 
-      let bottomFallbackTimer = null;
-      function checkBottomFallback() {
-        if (bottomFallbackTimer) return;
-        const scrollBottom =
-          window.innerHeight + (window.scrollY || window.pageYOffset);
-        const docHeight = document.documentElement.scrollHeight;
-        if (docHeight > 0 && scrollBottom >= docHeight - 180) {
-          bottomFallbackTimer = setTimeout(() => {
-            forceAllRevealsVisible();
-          }, 4000);
-        }
+      // About Me (animasi pertamanya tetap dijalankan setelah preloader)
+      [...heroReveals, heroMetaBar, ...heroCtas].forEach((el, i) =>
+        replayReveal(el, { delay: i * 0.08, playOnEnter: false }),
+      );
+
+      // Core Pillars
+      pillarReveals.forEach((el, i) => replayReveal(el, { delay: i * 0.12 }));
+      pillarFade.forEach((el) => replayReveal(el, { delay: 0.16 }));
+      if (canStack) {
+        replayReveal(firstCard, {
+          delay: 0.24,
+          trigger: "#pillars",
+          start: "top 82%",
+          end: "bottom top",
+        });
+      } else {
+        pillarCards.forEach((el) => replayReveal(el));
       }
-      window.addEventListener("scroll", checkBottomFallback, { passive: true });
-      const lenis = getLenis();
-      if (lenis) {
-        lenis.on("scroll", checkBottomFallback);
-      }
+
+      // Selected Experiences
+      expTitleReveal.forEach((el) => replayReveal(el));
+      expHeaderStagger.forEach((el) => replayReveal(el, { delay: 0.1 }));
+      replayReveal(worksTitleStage, { delay: 0.18 });
+
+      // Connect
+      footerItems.forEach((el) =>
+        replayReveal(el, el === footerMetaBar ? { start: "top bottom" } : {}),
+      );
+
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     }
 
     function finalizeAfterFonts() {

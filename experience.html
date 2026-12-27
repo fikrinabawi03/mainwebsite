@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Experience — Muhamad Fikri Nabawi</title>
+    <meta
+      name="description"
+      content="Explore the professional experience, clinical pharmacy background, biotechnology research, front-end engineering, and healthcare economics studies of Muhamad Fikri Nabawi."
+    />
+
+    <!-- Google Fonts: Inter, Playfair Display, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/experience/tailwind-config.js"></script>
+
+    <!-- GSAP 3 + ScrollTrigger & Lenis -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"
+      defer
+    ></script>
+
+    <!-- Shared & Experience Component Styles -->
+    <link rel="stylesheet" href="css/shared/base.css" />
+    <link rel="stylesheet" href="css/shared/ambient-backdrop.css" />
+    <link rel="stylesheet" href="css/experience/preloader.css" />
+    <link rel="stylesheet" href="css/experience/motion.css" />
+    <link rel="stylesheet" href="css/experience/navbar.css" />
+    <link rel="stylesheet" href="css/experience/menu-overlay.css" />
+    <link rel="stylesheet" href="css/experience/pillars.css" />
+    <link rel="stylesheet" href="css/experience/showcase.css" />
+  </head>
+
+  <body
+    class="is-preloading antialiased selection:bg-[#d4af37]/30 selection:text-white"
+  >
+    <!-- ==================== PRELOADER CURTAIN (0.8s) ==================== -->
+    <div id="preloader" class="preloader-curtain" aria-hidden="true">
+      <div
+        class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-[#6b7280]"
+      >
+        <span>[ MUHAMAD FIKRI NABAWI ]</span>
+      </div>
+
+      <div class="max-w-7xl w-full mx-auto flex flex-col gap-5">
+        <div class="flex items-end justify-between gap-4">
+          <div
+            class="font-mono text-xs uppercase tracking-[0.25em] text-[#d4af37]"
+          >
+            [ INITIALIZING PORTFOLIO ARCHIVE ]
+          </div>
+          <div
+            class="flex items-baseline gap-1 text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-white"
+          >
+            <span
+              id="preloaderOdo"
+              class="odometer"
+              data-odo-value="000"
+            ></span>
+            <span class="font-mono text-xl sm:text-2xl text-[#d4af37]">%</span>
+          </div>
+        </div>
+        <div class="preloader-progress-track">
+          <div id="preloaderBar" class="preloader-progress-fill"></div>
+        </div>
+      </div>
+
+      <div
+        class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-[#6b7280]"
+      >
+        <span>PHARMACY • BIOTECH • TECH & AI</span>
+      </div>
+    </div>
+
+    <!-- ==================== AMBIENT STAGE & NOISE ==================== -->
+    <div class="ambient-stage" aria-hidden="true">
+      <div id="glow1" class="ambient-glow ambient-glow-1"></div>
+      <div id="glow2" class="ambient-glow ambient-glow-2"></div>
+      <div id="glow3" class="ambient-glow ambient-glow-3"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="editorial-rails" aria-hidden="true"></div>
+
+    <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
+    <header id="siteHeader" class="navbar-carrier">
+      <div id="navbarShell" class="navbar-shell">
+        <div class="navbar-inner">
+          <!-- Left: Back to Home & Domain Tag -->
+          <div class="flex items-center min-w-0">
+            <a
+              href="index.html"
+              class="roll-trigger text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-white shrink-0"
+              aria-label="Back to Home - Muhamad Fikri Nabawi"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1"
+                  ><span class="text-[#d4af37]">←</span> MUHAMAD FIKRI
+                  NABAWI</span
+                >
+                <span class="roll-layer-2"
+                  ><span>←</span> MUHAMAD FIKRI NABAWI</span
+                >
+              </span>
+            </a>
+            <span
+              class="nav-domain-tag hidden xl:inline-block h-3.5 w-px bg-white/10 ml-4 shrink-0"
+            ></span>
+            <span
+              class="nav-domain-tag hidden xl:inline-block font-mono text-[10px] tracking-[0.2em] uppercase text-[#6b7280] ml-4"
+            >
+              PHARMACY • BIOTECH • TECH &amp; AI
+            </span>
+          </div>
+
+          <!-- Right: Desktop Roll-Up Nav + Quick Menu Trigger -->
+          <div class="flex items-center gap-4 md:gap-6 shrink-0">
+            <nav
+              id="navbarNavLinks"
+              class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.16em] uppercase"
+              aria-label="Primary Navigation"
+            >
+              <a href="index.html" class="roll-trigger text-[#d1d5db]">
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">HOME</span>
+                  <span class="roll-layer-2">HOME</span>
+                </span>
+              </a>
+              <a
+                href="#pillars"
+                data-scroll-to="#pillars"
+                class="roll-trigger text-[#d1d5db]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">PILLARS</span>
+                  <span class="roll-layer-2">PILLARS</span>
+                </span>
+              </a>
+              <a
+                href="#experiences"
+                data-scroll-to="#experiences"
+                class="roll-trigger text-[#d4af37]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">EXPERIENCES</span>
+                  <span class="roll-layer-2">EXPERIENCES</span>
+                </span>
+              </a>
+              <a
+                href="#contact"
+                data-scroll-to="#contact"
+                class="roll-trigger text-[#d1d5db]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">CONNECT</span>
+                  <span class="roll-layer-2">CONNECT</span>
+                </span>
+              </a>
+            </nav>
+
+            <!-- Tactile MENU Trigger (Mobile & Quick Overlay Trigger) -->
+            <button
+              id="menuOpenBtn"
+              type="button"
+              aria-label="Open full-screen navigation menu"
+              aria-expanded="false"
+              aria-controls="fullMenuOverlay"
+              class="roll-trigger px-3.5 py-2 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white font-mono text-[11px] font-semibold tracking-[0.18em] uppercase cursor-pointer transition-colors"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1">[ MENU ]</span>
+                <span class="roll-layer-2">[ MENU ]</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Top Scroll Progress Hairline -->
+        <div class="navbar-progress-track">
+          <div
+            id="scrollProgressBar"
+            class="h-full bg-[#d4af37] origin-left scale-x-0 will-change-transform"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== FULL-SCREEN STAGGERED MENU OVERLAY ==================== -->
+    <div
+      id="fullMenuOverlay"
+      class="menu-overlay px-5 sm:px-8 py-6 md:py-10"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site Navigation Drawer"
+      aria-hidden="true"
+    >
+      <div
+        class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-white/[0.08] pb-5"
+      >
+        <div
+          class="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[#6b7280]"
+        >
+          <span class="text-[#d4af37]">[ NAVIGATION ]</span>
+          <span class="hidden sm:inline">•</span>
+        </div>
+
+        <button
+          id="menuCloseBtn"
+          type="button"
+          aria-label="Close navigation menu"
+          class="roll-trigger px-4 py-2 border border-white/15 hover:border-[#d4af37]/60 bg-white/[0.03] text-white font-mono text-[11px] font-semibold tracking-[0.18em] uppercase cursor-pointer"
+        >
+          <span class="roll-wrap">
+            <span class="roll-layer-1">[ CLOSE × ]</span>
+            <span class="roll-layer-2">[ CLOSE × ]</span>
+          </span>
+        </button>
+      </div>
+
+      <nav
+        class="max-w-7xl w-full mx-auto my-auto py-8"
+        aria-label="Overlay Navigation"
+      >
+        <ul class="flex flex-col">
+          <li class="overlay-nav-item">
+            <a
+              href="index.html"
+              class="overlay-nav-link group"
+              data-overlay-link
+            >
+              <span class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-xs sm:text-sm text-[#d4af37]"
+                  >01</span
+                >
+                <span
+                  class="overlay-link-title text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] uppercase"
+                >
+                  Home
+                </span>
+              </span>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-[#6b7280] group-hover:text-[#d4af37]"
+              >
+                INDEX.HTML ↗
+              </span>
+            </a>
+          </li>
+          <li class="overlay-nav-item">
+            <a
+              href="#pillars"
+              data-scroll-to="#pillars"
+              class="overlay-nav-link group"
+              data-overlay-link
+            >
+              <span class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-xs sm:text-sm text-[#d4af37]"
+                  >02</span
+                >
+                <span
+                  class="overlay-link-title text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] uppercase"
+                >
+                  Pillars
+                </span>
+              </span>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-[#6b7280] group-hover:text-[#d4af37]"
+              >
+                CORE DOMAINS ↓
+              </span>
+            </a>
+          </li>
+          <li class="overlay-nav-item">
+            <a
+              href="#experiences"
+              data-scroll-to="#experiences"
+              class="overlay-nav-link group"
+              data-overlay-link
+            >
+              <span class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-xs sm:text-sm text-[#d4af37]"
+                  >03</span
+                >
+                <span
+                  class="overlay-link-title text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] uppercase"
+                >
+                  Experiences
+                </span>
+              </span>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-[#6b7280] group-hover:text-[#d4af37]"
+              >
+                06 ARCHIVES ↓
+              </span>
+            </a>
+          </li>
+          <li class="overlay-nav-item">
+            <a
+              href="#contact"
+              data-scroll-to="#contact"
+              class="overlay-nav-link group"
+              data-overlay-link
+            >
+              <span class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-xs sm:text-sm text-[#d4af37]"
+                  >04</span
+                >
+                <span
+                  class="overlay-link-title text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] uppercase"
+                >
+                  Connect
+                </span>
+              </span>
+              <span
+                class="font-mono text-xs uppercase tracking-[0.2em] text-[#6b7280] group-hover:text-[#d4af37]"
+              >
+                INQUIRIES ↓
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div
+        class="max-w-7xl w-full mx-auto pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div
+          class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#d1d5db]"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
+          <span>OPEN FOR OPPORTUNITIES 2026</span>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-[0.16em]"
+        >
+          <a
+            href="https://www.instagram.com/fikrinabawi02/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="roll-trigger text-[#d1d5db]"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">INSTAGRAM ↗</span>
+              <span class="roll-layer-2">INSTAGRAM ↗</span>
+            </span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/fikri-nabawi-37a1b5249/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="roll-trigger text-[#d1d5db]"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">LINKEDIN ↗</span>
+              <span class="roll-layer-2">LINKEDIN ↗</span>
+            </span>
+          </a>
+          <a
+            href="mailto:fikrinabawi02@gmail.com"
+            class="roll-trigger text-[#d1d5db]"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">EMAIL ↗</span>
+              <span class="roll-layer-2">EMAIL ↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="top" class="relative z-10 pt-16 md:pt-20">
+      <!-- ==================== EDITORIAL HERO & METADATA STRIP ==================== -->
+      <section
+        class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24"
+      >
+        <!-- Main Hero Headline Block -->
+        <div class="pt-12 sm:pt-20 md:pt-24 pb-8">
+          <div class="mb-6">
+            <span class="mask-line">
+              <span
+                class="mask-inner hero-reveal font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] inline-block"
+              >
+                [ 01 / ABOUT ME ]
+              </span>
+            </span>
+          </div>
+
+          <h1
+            class="font-black tracking-[-0.03em] leading-[0.95] text-white"
+            style="font-size: clamp(3rem, 8vw, 6.5rem)"
+          >
+            <span class="mask-line">
+              <span class="mask-inner hero-reveal"
+                >About
+                <span class="font-serif italic font-semibold text-[#d4af37]"
+                  >Me</span
+                ></span
+              >
+            </span>
+          </h1>
+
+          <div
+            class="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
+          >
+            <div class="lg:col-span-8">
+              <p
+                class="text-lg sm:text-2xl md:text-[1.65rem] leading-[1.45] font-light text-[#d1d5db] max-w-3xl"
+              >
+                <span class="mask-line">
+                  <span class="mask-inner hero-reveal"
+                    >A background in pharmaceutical education, with a strong
+                    interest in enhancing knowledge and skills in the fields of
+                    clinical pharmaceutics, drug development, biotechnology, as
+                    well as technology and artificial intelligence.</span
+                  >
+                </span>
+              </p>
+            </div>
+
+            <div
+              class="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-4"
+            >
+              <div class="hero-cta-stagger">
+                <a
+                  href="#experiences"
+                  data-scroll-to="#experiences"
+                  class="roll-trigger roll-btn-gold px-6 py-3.5 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white transition-colors"
+                >
+                  <span class="roll-wrap">
+                    <span class="roll-layer-1">EXPLORE ARCHIVE ↓</span>
+                    <span class="roll-layer-2">EXPLORE ARCHIVE ↓</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Scroll Cue -->
+        <div
+          class="hero-cta-stagger mt-10 sm:mt-16 pt-6 border-t border-white/[0.08] flex items-center justify-between"
+        >
+          <a
+            href="#pillars"
+            data-scroll-to="#pillars"
+            class="inline-flex items-center gap-4 group text-decoration-none"
+          >
+            <span
+              class="relative w-[1px] h-10 bg-white/10 overflow-hidden inline-block"
+            >
+              <span
+                class="scroll-cue-line absolute inset-0 bg-[#d4af37]"
+              ></span>
+            </span>
+            <span
+              class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6b7280] group-hover:text-[#d4af37] transition-colors"
+            >
+              SCROLL TO EXPLORE PILLARS &amp; ARCHIVE
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== CORE PILLARS (#pillars) ==================== -->
+      <section
+        id="pillars"
+        class="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24"
+      >
+        <div
+          id="pillarsTopHairline"
+          class="absolute top-0 left-5 right-5 sm:left-8 sm:right-8 h-px bg-gradient-to-r from-[#d4af37]/70 via-white/15 to-transparent origin-left will-change-transform"
+        ></div>
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+        >
+          <div>
+            <div
+              class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
+            >
+              <span class="mask-line"
+                ><span class="mask-inner pillar-reveal"
+                  >[ 02 / CORE PILLARS ]</span
+                ></span
+              >
+            </div>
+            <h2
+              class="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-white leading-tight"
+            >
+              <span class="mask-line">
+                <span class="mask-inner pillar-reveal"
+                  >Multidisciplinary
+                  <span class="font-serif italic font-semibold text-[#d4af37]"
+                    >Pillars</span
+                  ></span
+                >
+              </span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- 4-Column Interactive Editorial Grid -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+        >
+          <!-- Pillar 01 -->
+          <article
+            class="pillar-card p-6 sm:p-7 flex flex-col justify-between min-h-[250px]"
+            data-pillar
+          >
+            <div class="pillar-hairline"></div>
+            <div class="flex items-start justify-between gap-3 mb-8">
+              <div class="text-3xl sm:text-4xl font-bold text-white/90">
+                <span
+                  class="odometer pillar-odo"
+                  data-target="01"
+                  data-odo-value="00"
+                ></span>
+              </div>
+            </div>
+            <div>
+              <div
+                class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280] mb-1.5"
+              >
+                <i class="fas fa-prescription-bottle-alt text-[#d4af37]"></i>
+                <span>Background</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight text-white mb-2.5">
+                Pharmacy
+              </h3>
+              <p class="text-sm text-[#d1d5db] leading-relaxed">
+                Possesses a strong understanding and practical experience in the
+                fields of clinical pharmacy, clinical pharmacokinetics, the
+                development of dosage forms based on the latest pharmaceutical
+                technologies, medical biotechnology, and bioinformatics.
+              </p>
+            </div>
+          </article>
+          <!-- Pillar 02 -->
+          <article
+            class="pillar-card p-6 sm:p-7 flex flex-col justify-between min-h-[250px]"
+            data-pillar
+          >
+            <div class="pillar-hairline"></div>
+            <div class="flex items-start justify-between gap-3 mb-8">
+              <div class="text-3xl sm:text-4xl font-bold text-white/90">
+                <span
+                  class="odometer pillar-odo"
+                  data-target="03"
+                  data-odo-value="00"
+                ></span>
+              </div>
+            </div>
+            <div>
+              <div
+                class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280] mb-1.5"
+              >
+                <i class="fas fa-code text-[#d4af37]"></i>
+                <span>Technology</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight text-white mb-2.5">
+                Technology & AI
+              </h3>
+              <p class="text-sm text-[#d1d5db] leading-relaxed">
+                Participating in a variety of training programs and bootcamps to
+                develop a comprehensive understanding and proficiency in the
+                Python programming language and its libraries, as well as cloud
+                computing using AWS services. My objective is to construct
+                artificial intelligence models, which encompass a wide range of
+                capabilities, from machine learning to deep learning.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== DUAL-MODE EXPERIENCE SHOWCASE (#experiences) ==================== -->
+      <section
+        id="experiences"
+        class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-white/[0.08]"
+      >
+        <!-- Section Header + Layout Switcher -->
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/[0.08]"
+        >
+          <div>
+            <div
+              class="exp-header-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
+            >
+              [ 03 / EXPERIENCE ARCHIVE ]
+            </div>
+            <div class="flex flex-wrap items-baseline gap-4">
+              <h2
+                class="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-white leading-tight"
+              >
+                <span class="mask-line">
+                  <span class="mask-inner exp-title-reveal"
+                    >Selected
+                    <span class="font-serif italic font-semibold text-[#d4af37]"
+                      >Experiences</span
+                    ></span
+                  >
+                </span>
+              </h2>
+              <div
+                class="exp-header-stagger inline-flex items-center gap-1.5 px-3 py-1 border border-white/[0.1] bg-white/[0.025] font-mono text-sm text-[#d4af37]"
+              >
+                <span>[</span>
+                <span
+                  id="filteredCountOdo"
+                  class="odometer font-bold"
+                  data-odo-value="06"
+                ></span>
+                <span>]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layout Mode Switcher -->
+          <div
+            class="exp-header-stagger flex flex-col sm:flex-row sm:items-center gap-3"
+          >
+            <span
+              class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280]"
+              >VIEW MODE</span
+            >
+            <div
+              class="inline-flex border border-white/[0.1] bg-white/[0.02] p-1"
+              role="tablist"
+              aria-label="Experience Layout Mode"
+            >
+              <button
+                id="modeSpotlightBtn"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-layout-mode="spotlight"
+                class="control-pill is-active border-0 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+              >
+                LAYOUT 01: SPOTLIGHT
+              </button>
+              <button
+                id="modeIndexBtn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-layout-mode="index"
+                class="control-pill border-0 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+              >
+                LAYOUT 02: INDEX LIST
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters & Expandable Live Search -->
+        <div
+          class="exp-header-stagger py-6 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        >
+          <!-- Category Filter Pills -->
+          <div
+            class="flex flex-wrap items-center gap-2"
+            id="categoryFilters"
+            role="group"
+            aria-label="Filter experiences by category"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              class="control-pill is-active px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+            >
+              ALL (06)
+            </button>
+            <button
+              type="button"
+              data-filter="pharmacy"
+              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+            >
+              PHARMACY &amp; HEALTHCARE
+            </button>
+            <button
+              type="button"
+              data-filter="biotech"
+              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+            >
+              BIOTECHNOLOGY
+            </button>
+            <button
+              type="button"
+              data-filter="tech"
+              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+            >
+              TECHNOLOGY
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Status Bar -->
+        <div
+          class="exp-header-stagger py-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
+        >
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="filterStatusText" aria-live="polite"
+              >SHOWING ALL 06 EXPERIENCES</span
+            >
+            <span
+              id="activeTagBadge"
+              class="hidden inline-flex items-center gap-2 px-2.5 py-1 border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#d4af37] text-[10px]"
+            >
+              <span>SKILL:</span>
+              <strong id="activeTagLabel"></strong>
+              <button
+                id="clearTagBtn"
+                type="button"
+                aria-label="Remove skill filter"
+                class="hover:text-white cursor-pointer"
+              >
+                ×
+              </button>
+            </span>
+          </div>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="hidden roll-trigger text-[#d4af37] cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em]"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">[ RESET FILTERS ]</span>
+              <span class="roll-layer-2">[ RESET FILTERS ]</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- MODE 1: SPOTLIGHT INTERACTIVE CAROUSEL -->
+        <div id="spotlightModeContainer" class="mt-6">
+          <div
+            id="spotlightViewport"
+            class="spotlight-viewport"
+            tabindex="0"
+            aria-label="Spotlight experience carousel. Use Left and Right arrow keys or drag to browse."
+          >
+            <div id="spotlightTrack" class="spotlight-track">
+              <!-- Rendered dynamically from EXPERIENCES -->
+            </div>
+          </div>
+
+          <!-- Spotlight Controls & Odometer HUD -->
+          <div
+            class="mt-8 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+          >
+            <div class="flex items-center gap-5">
+              <div
+                class="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-white"
+              >
+                <span
+                  id="spotlightActiveOdo"
+                  class="odometer text-[#d4af37]"
+                  data-odo-value="01"
+                ></span>
+                <span class="font-mono text-base text-[#6b7280]">—</span>
+                <span
+                  id="spotlightTotalOdo"
+                  class="odometer text-[#6b7280]"
+                  data-odo-value="06"
+                ></span>
+              </div>
+              <span class="h-5 w-px bg-white/10"></span>
+              <p
+                class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6b7280]"
+              >
+                Drag, swipe, or use arrow keys to explore.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 self-end sm:self-auto">
+              <div
+                id="spotlightDots"
+                class="hidden md:flex items-center gap-1.5 mr-2"
+              ></div>
+              <button
+                id="prevSlideBtn"
+                type="button"
+                aria-label="Previous experience"
+                class="roll-trigger w-11 h-11 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">←</span>
+                  <span class="roll-layer-2">←</span>
+                </span>
+              </button>
+              <button
+                id="nextSlideBtn"
+                type="button"
+                aria-label="Next experience"
+                class="roll-trigger w-11 h-11 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">→</span>
+                  <span class="roll-layer-2">→</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: EDITORIAL INDEX LIST (ACCORDION ROWS) -->
+        <div id="indexModeContainer" class="hidden mt-4">
+          <div id="indexList" aria-label="Editorial experience index">
+            <!-- Rendered dynamically from EXPERIENCES -->
+          </div>
+        </div>
+
+        <!-- EMPTY STATE FALLBACK -->
+        <div
+          id="emptyState"
+          class="hidden mt-8 editorial-surface p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-4"
+        >
+          <span
+            class="font-mono text-xs uppercase tracking-[0.22em] text-[#d4af37]"
+            >[ 00 MATCHES ]</span
+          >
+          <h3 class="text-2xl font-bold tracking-tight text-white">
+            No matching experiences found
+          </h3>
+          <p class="text-sm text-[#d1d5db] max-w-md">
+            Try adjusting your category filter, skill tag, or search keywords to
+            restore the experience archive.
+          </p>
+          <button
+            id="emptyResetBtn"
+            type="button"
+            class="roll-trigger roll-btn-gold mt-2 px-6 py-3 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] cursor-pointer hover:bg-white transition-colors"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">RESET ALL FILTERS</span>
+              <span class="roll-layer-2">RESET ALL FILTERS</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== EDITORIAL FOOTER & LIVE STATUS BAR (#contact) ==================== -->
+      <footer
+        id="contact"
+        class="max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-10 border-t border-white/[0.08]"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/[0.08]"
+        >
+          <div class="lg:col-span-7">
+            <div
+              class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-4"
+            >
+              <span class="mask-line"
+                ><span class="mask-inner footer-reveal">[ CONNECT ]</span></span
+              >
+            </div>
+            <h2
+              class="font-black tracking-[-0.03em] leading-[0.95] text-white"
+              style="font-size: clamp(2.75rem, 7vw, 5.5rem)"
+            >
+              <span class="mask-line">
+                <span class="mask-inner footer-reveal"
+                  >Let&apos;s
+                  <span class="font-serif italic font-semibold text-[#d4af37]"
+                    >Connect</span
+                  ></span
+                >
+              </span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-end gap-5">
+            <!-- Direct Email + Copy Trigger -->
+            <div
+              class="footer-card-stagger editorial-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div class="min-w-0">
+                <div
+                  class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280] mb-1"
+                >
+                  DIRECT EMAIL
+                </div>
+                <a
+                  href="mailto:fikrinabawi02@gmail.com"
+                  class="roll-trigger text-sm sm:text-base font-semibold text-white truncate max-w-full"
+                >
+                  <span class="roll-wrap">
+                    <span class="roll-layer-1">fikrinabawi02@gmail.com</span>
+                    <span class="roll-layer-2">fikrinabawi02@gmail.com</span>
+                  </span>
+                </a>
+              </div>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="roll-trigger shrink-0 px-4 py-2 border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#d4af37] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer hover:bg-[#d4af37] hover:text-[#0d1321] transition-colors"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">COPY EMAIL</span>
+                  <span class="roll-layer-2">COPY EMAIL</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Social Links -->
+            <div class="grid grid-cols-2 gap-4">
+              <a
+                href="https://www.instagram.com/fikrinabawi02/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-card-stagger editorial-surface p-4 flex items-center justify-between group"
+              >
+                <span
+                  class="roll-trigger font-mono text-xs uppercase tracking-[0.16em] text-white"
+                >
+                  <span class="roll-wrap">
+                    <span class="roll-layer-1"
+                      ><i class="fab fa-instagram text-[#d4af37]"></i>
+                      INSTAGRAM</span
+                    >
+                    <span class="roll-layer-2"
+                      ><i class="fab fa-instagram"></i> INSTAGRAM</span
+                    >
+                  </span>
+                </span>
+                <span
+                  class="font-mono text-xs text-[#6b7280] group-hover:text-[#d4af37] transition-colors"
+                  >↗</span
+                >
+              </a>
+              <a
+                href="https://www.linkedin.com/in/fikri-nabawi-37a1b5249/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-card-stagger editorial-surface p-4 flex items-center justify-between group"
+              >
+                <span
+                  class="roll-trigger font-mono text-xs uppercase tracking-[0.16em] text-white"
+                >
+                  <span class="roll-wrap">
+                    <span class="roll-layer-1"
+                      ><i class="fab fa-linkedin-in text-[#d4af37]"></i>
+                      LINKEDIN</span
+                    >
+                    <span class="roll-layer-2"
+                      ><i class="fab fa-linkedin-in"></i> LINKEDIN</span
+                    >
+                  </span>
+                </span>
+                <span
+                  class="font-mono text-xs text-[#6b7280] group-hover:text-[#d4af37] transition-colors"
+                  >↗</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Studio Metadata Bar -->
+        <div
+          id="footerMetaBar"
+          class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
+        >
+          <a href="index.html" class="roll-trigger text-[#d1d5db]">
+            <span class="roll-wrap">
+              <span class="roll-layer-1">← Back to Home</span>
+              <span class="roll-layer-2">← Back to Home</span>
+            </span>
+          </a>
+
+          <div class="flex items-center gap-5">
+            <span>© 2026 Muhamad Fikri Nabawi</span>
+            <button
+              id="backToTopBtn"
+              type="button"
+              class="roll-trigger text-[#d4af37] cursor-pointer"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1">Back to Top ↑</span>
+                <span class="roll-layer-2">Back to Top ↑</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Copy Email Toast -->
+    <div
+      id="copyToast"
+      role="status"
+      aria-live="polite"
+      class="copy-toast px-5 py-3 bg-[#121a2e] border border-[#d4af37]/50 text-white font-mono text-xs uppercase tracking-[0.16em] shadow-2xl flex items-center gap-2.5"
+    >
+      <i class="fas fa-check text-[#d4af37]"></i>
+      <span>Email copied: fikrinabawi02@gmail.com</span>
+    </div>
+
+    <!-- Experience Component Scripts -->
+    <script src="js/experience/data.js" defer></script>
+    <script src="js/experience/odometer.js" defer></script>
+    <script src="js/experience/clock-and-toast.js" defer></script>
+    <script src="js/experience/lenis-setup.js" defer></script>
+    <script src="js/experience/showcase-motion.js" defer></script>
+    <script src="js/experience/scroll-motion.js" defer></script>
+    <script src="js/experience/navbar.js" defer></script>
+    <script src="js/experience/menu-overlay.js" defer></script>
+    <script src="js/experience/showcase-state.js" defer></script>
+    <script src="js/experience/spotlight-carousel.js" defer></script>
+    <script src="js/experience/index-accordion.js" defer></script>
+    <script src="js/experience/showcase.js" defer></script>
+    <script src="js/experience/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+/* ==================== INDEX.HTML VIDEO-STYLE ANIMATED BLOB BACKDROP ==================== */
+.video-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    background-color: #0a1128;
+    pointer-events: none;
+}
+
+.blob-1 {
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(28, 55, 90, 0.4) 0%, rgba(10, 17, 40, 0) 70%);
+    animation: move-blob1 15s infinite alternate ease-in-out;
+    filter: blur(80px);
+}
+
+.blob-2 {
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(15, 30, 60, 0.6) 0%, rgba(10, 17, 40, 0) 70%);
+    animation: move-blob2 18s infinite alternate-reverse ease-in-out;
+    filter: blur(100px);
+}
+
+.blob-3 {
+    position: absolute;
+    top: 40%;
+    left: 40%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(40, 70, 110, 0.3) 0%, rgba(10, 17, 40, 0) 60%);
+    animation: move-blob3 20s infinite alternate ease-in-out;
+    filter: blur(90px);
+    mix-blend-mode: screen;
+}
+
+@keyframes move-blob1 {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    50% {
+        transform: scale(1.1) translate(10%, 5%);
+    }
+
+    100% {
+        transform: scale(1) translate(-5%, 10%);
+    }
+}
+
+@keyframes move-blob2 {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    50% {
+        transform: scale(1.05) translate(-10%, -5%);
+    }
+
+    100% {
+        transform: scale(1.1) translate(5%, -10%);
+    }
+}
+
+@keyframes move-blob3 {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.2) translate(-15%, 10%);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0.9) translate(10%, -15%);
+        opacity: 0.5;
+    }
+}
+
+/* ==================== EXPERIENCE.HTML GPU AMBIENT STAGE & EDITORIAL RAILS ==================== */
+.ambient-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+}
+
+.ambient-glow {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.ambient-glow-1 {
+    top: -18%;
+    left: -12%;
+    width: 65vw;
+    height: 65vw;
+    max-width: 820px;
+    max-height: 820px;
+    background: radial-gradient(circle, rgba(28, 55, 95, 0.38) 0%, rgba(13, 19, 33, 0) 68%);
+}
+
+.ambient-glow-2 {
+    bottom: -22%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 760px;
+    max-height: 760px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(13, 19, 33, 0) 66%);
+}
+
+.ambient-glow-3 {
+    top: 38%;
+    left: 50%;
+    width: 48vw;
+    height: 48vw;
+    max-width: 640px;
+    max-height: 640px;
+    transform: translate3d(-50%, 0, 0);
+    background: radial-gradient(circle, rgba(24, 48, 86, 0.34) 0%, rgba(13, 19, 33, 0) 65%);
+}
+
+/* ==================== FRACTAL NOISE & EDITORIAL GRID RAILS ==================== */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.noise-overlay--heavy {
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.editorial-rails {
+    position: fixed;
+    inset: 0;
+    max-width: 84rem;
+    margin: 0 auto;
+    pointer-events: none;
+    z-index: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.03);
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.editorial-rails::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.025);
+}

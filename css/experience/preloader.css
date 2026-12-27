@@ -1,0 +1,38 @@
+body.is-preloading {
+    overflow: hidden;
+}
+
+/* Preloader Curtain */
+.preloader-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: var(--bg-curtain);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    will-change: transform;
+}
+
+.preloader-progress-track {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.preloader-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-curtain {
+        display: none !important;
+    }
+}

@@ -27,7 +27,7 @@ body.is-preloading {
     height: 100%;
     background: var(--accent);
     transform-origin: left center;
-    transform: scaleX(0);
+    transform: scaleX(1);
     will-change: transform;
 }
 

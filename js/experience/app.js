@@ -30,36 +30,42 @@ document.addEventListener('DOMContentLoaded', () => {
         backToTopBtn.addEventListener('click', () => app.motion.smoothScrollToTarget(0));
     }
 
-    // 4. Dual-Mode Experience Showcase (Render DOM before ScrollTrigger Setup)
+    // 4. Horizontal Infinite-Loop Works Carousel (Render DOM before ScrollTrigger Setup)
     app.showcase.init();
     app.showcase.render(false);
 
     // 5. Global Keyboard Navigation
-    const searchInput = document.getElementById('searchInput');
+    const worksViewport = document.getElementById('worksViewport');
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (app.detailPanel.isOpen()) {
+                app.detailPanel.close();
+                return;
+            }
             if (app.menu.isOpen()) {
                 app.menu.close();
                 return;
             }
-            if (document.activeElement === searchInput) {
-                searchInput.blur();
-            }
             return;
         }
 
-        if (app.menu.isOpen()) return;
+        if (app.menu.isOpen() || app.detailPanel.isOpen()) return;
         if (e.target && e.target.matches('input, textarea, select')) return;
 
-        if (app.showcase.getState().layoutMode === 'spotlight') {
-            const { activeSlide } = app.showcase.getState();
-            if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                app.showcase.goToSlide(activeSlide + 1);
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                app.showcase.goToSlide(activeSlide - 1);
-            }
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            app.worksCarousel.goToStep(1);
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            app.worksCarousel.goToStep(-1);
+        } else if (
+            e.key === 'Enter' &&
+            worksViewport &&
+            (document.activeElement === worksViewport ||
+                (document.activeElement && document.activeElement.classList.contains('works-slide')))
+        ) {
+            e.preventDefault();
+            app.worksCarousel.openActiveDetail(document.activeElement);
         }
     });
 

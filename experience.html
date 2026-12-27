@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>My Experience — Muhamad Fikri Nabawi</title>
     <meta
       name="description"
@@ -55,7 +56,7 @@
   <body
     class="is-preloading antialiased selection:bg-[#d4af37]/30 selection:text-white"
   >
-    <!-- ==================== PRELOADER CURTAIN (0.8s) ==================== -->
+    <!-- ==================== PRELOADER CURTAIN (5.5s) ==================== -->
     <div id="preloader" class="preloader-curtain" aria-hidden="true">
       <div
         class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-[#6b7280]"
@@ -76,7 +77,7 @@
             <span
               id="preloaderOdo"
               class="odometer"
-              data-odo-value="000"
+              data-odo-value="100"
             ></span>
             <span class="font-mono text-xl sm:text-2xl text-[#d4af37]">%</span>
           </div>
@@ -101,6 +102,34 @@
     </div>
     <div class="noise-overlay" aria-hidden="true"></div>
     <div class="editorial-rails" aria-hidden="true"></div>
+
+    <!-- SVG Filters for True RGB Channel Separation (Activated Only During Motion) -->
+    <svg
+      aria-hidden="true"
+      class="absolute w-0 h-0 overflow-hidden pointer-events-none"
+      focusable="false"
+    >
+      <defs>
+        <filter id="rgbChannelR" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 1 0"
+          />
+        </filter>
+        <filter id="rgbChannelB" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 1 0 0
+                    0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
 
     <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
     <header id="siteHeader" class="navbar-carrier">
@@ -389,13 +418,13 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="top" class="relative z-10 pt-16 md:pt-20">
+    <main id="top" class="relative z-10 pt-5 md:pt-20">
       <!-- ==================== EDITORIAL HERO & METADATA STRIP ==================== -->
       <section
         class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24"
       >
         <!-- Main Hero Headline Block -->
-        <div class="pt-12 sm:pt-20 md:pt-24 pb-8">
+        <div class="pt-5 15:pt-20 md:pt-15 pb-8">
           <div class="mb-6">
             <span class="mask-line">
               <span
@@ -425,34 +454,14 @@
           >
             <div class="lg:col-span-8">
               <p
+                id="aboutDesc"
                 class="text-lg sm:text-2xl md:text-[1.65rem] leading-[1.45] font-light text-[#d1d5db] max-w-3xl"
               >
-                <span class="mask-line">
-                  <span class="mask-inner hero-reveal"
-                    >A background in pharmaceutical education, with a strong
-                    interest in enhancing knowledge and skills in the fields of
-                    clinical pharmaceutics, drug development, biotechnology, as
-                    well as technology and artificial intelligence.</span
-                  >
-                </span>
+                A background in pharmaceutical education, with a strong interest
+                in enhancing knowledge and skills in the fields of clinical
+                pharmaceutics, drug development, biotechnology, as well as
+                technology and artificial intelligence.
               </p>
-            </div>
-
-            <div
-              class="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-4"
-            >
-              <div class="hero-cta-stagger">
-                <a
-                  href="#experiences"
-                  data-scroll-to="#experiences"
-                  class="roll-trigger roll-btn-gold px-6 py-3.5 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white transition-colors"
-                >
-                  <span class="roll-wrap">
-                    <span class="roll-layer-1">EXPLORE ARCHIVE ↓</span>
-                    <span class="roll-layer-2">EXPLORE ARCHIVE ↓</span>
-                  </span>
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -498,7 +507,7 @@
             <div
               class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
             >
-              <span class="mask-line"
+              <span class="block"
                 ><span class="mask-inner pillar-reveal"
                   >[ 02 / CORE PILLARS ]</span
                 ></span
@@ -507,7 +516,7 @@
             <h2
               class="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-white leading-tight"
             >
-              <span class="mask-line">
+              <span class="block">
                 <span class="mask-inner pillar-reveal"
                   >Multidisciplinary
                   <span class="font-serif italic font-semibold text-[#d4af37]"
@@ -521,6 +530,7 @@
 
         <!-- 4-Column Interactive Editorial Grid -->
         <div
+          id="pillarStack"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
         >
           <!-- Pillar 01 -->
@@ -566,7 +576,7 @@
               <div class="text-3xl sm:text-4xl font-bold text-white/90">
                 <span
                   class="odometer pillar-odo"
-                  data-target="03"
+                  data-target="02"
                   data-odo-value="00"
                 ></span>
               </div>
@@ -594,268 +604,188 @@
         </div>
       </section>
 
-      <!-- ==================== DUAL-MODE EXPERIENCE SHOWCASE (#experiences) ==================== -->
+      <!-- ==================== SELECTED EXPERIENCES — HORIZONTAL CAROUSEL (#experiences) ==================== -->
       <section
         id="experiences"
-        class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-white/[0.08]"
+        class="works-stage w-full py-16 sm:py-24 border-t border-white/[0.08]"
       >
-        <!-- Section Header + Layout Switcher -->
-        <div
-          class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/[0.08]"
-        >
-          <div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <!-- Top Row: Heading -->
+          <div class="pb-6 border-b border-white/[0.08]">
             <div
-              class="exp-header-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
+              class="block exp-header-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-4 sm:mb-5"
             >
               [ 03 / EXPERIENCE ARCHIVE ]
             </div>
-            <div class="flex flex-wrap items-baseline gap-4">
-              <h2
-                class="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-white leading-tight"
-              >
-                <span class="mask-line">
-                  <span class="mask-inner exp-title-reveal"
-                    >Selected
-                    <span class="font-serif italic font-semibold text-[#d4af37]"
-                      >Experiences</span
-                    ></span
-                  >
-                </span>
-              </h2>
-              <div
-                class="exp-header-stagger inline-flex items-center gap-1.5 px-3 py-1 border border-white/[0.1] bg-white/[0.025] font-mono text-sm text-[#d4af37]"
-              >
-                <span>[</span>
-                <span
-                  id="filteredCountOdo"
-                  class="odometer font-bold"
-                  data-odo-value="06"
-                ></span>
-                <span>]</span>
-              </div>
-            </div>
+            <h2
+              class="text-[clamp(1.75rem,6vw,3.75rem)] sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-white leading-tight whitespace-nowrap"
+            >
+              <span class="mask-line">
+                <span class="mask-inner exp-title-reveal whitespace-nowrap"
+                  >Selected
+                  <span class="font-serif italic font-semibold text-[#d4af37]"
+                    >Experiences</span
+                  ></span
+                >
+              </span>
+            </h2>
           </div>
 
-          <!-- Layout Mode Switcher -->
+          <!-- Category Filter Chips (Single Line) & Status Live Region -->
           <div
-            class="exp-header-stagger flex flex-col sm:flex-row sm:items-center gap-3"
+            class="exp-header-stagger py-5 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3"
           >
-            <span
-              class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280]"
-              >VIEW MODE</span
-            >
             <div
-              class="inline-flex border border-white/[0.1] bg-white/[0.02] p-1"
-              role="tablist"
-              aria-label="Experience Layout Mode"
+              class="filter-row-scroll flex flex-nowrap items-center gap-1 sm:gap-2 overflow-x-auto pb-1 lg:pb-0"
+              id="categoryFilters"
+              role="group"
+              aria-label="Filter experiences by category"
             >
               <button
-                id="modeSpotlightBtn"
                 type="button"
-                role="tab"
-                aria-selected="true"
-                data-layout-mode="spotlight"
-                class="control-pill is-active border-0 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                data-filter="all"
+                class="control-pill is-active px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
-                LAYOUT 01: SPOTLIGHT
+                ALL (04)
               </button>
               <button
-                id="modeIndexBtn"
                 type="button"
-                role="tab"
-                aria-selected="false"
-                data-layout-mode="index"
-                class="control-pill border-0 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                data-filter="pharmacy"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
-                LAYOUT 02: INDEX LIST
+                PHARMACY &amp; HEALTHCARE
+              </button>
+              <button
+                type="button"
+                data-filter="biotech"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
+              >
+                BIOTECHNOLOGY
+              </button>
+              <button
+                type="button"
+                data-filter="tech"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
+              >
+                TECHNOLOGY
+              </button>
+            </div>
+
+            <div
+              class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
+            >
+              <span id="filterStatusText" aria-live="polite"
+                >Showing 4 experiences</span
+              >
+              <span
+                id="activeTagBadge"
+                class="hidden inline-flex items-center gap-2 px-2.5 py-1 border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#d4af37] text-[10px]"
+              >
+                <span>SKILL:</span>
+                <strong id="activeTagLabel"></strong>
+                <button
+                  id="clearTagBtn"
+                  type="button"
+                  aria-label="Remove skill filter"
+                  class="hover:text-white cursor-pointer"
+                >
+                  ×
+                </button>
+              </span>
+              <button
+                id="resetFiltersBtn"
+                type="button"
+                class="hidden roll-trigger text-[#d4af37] cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em]"
+              >
+                <span class="roll-wrap">
+                  <span class="roll-layer-1">[ RESET ]</span>
+                  <span class="roll-layer-2">[ RESET ]</span>
+                </span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Category Filters & Expandable Live Search -->
-        <div
-          class="exp-header-stagger py-6 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-        >
-          <!-- Category Filter Pills -->
+        <!-- Carousel Stage -->
+        <div id="worksStageWrap" class="mt-8 sm:mt-12">
+          <!-- Giant Backdrop Title (Behind Cards: z-index 1) -->
           <div
-            class="flex flex-wrap items-center gap-2"
-            id="categoryFilters"
-            role="group"
-            aria-label="Filter experiences by category"
+            id="worksTitleStage"
+            class="works-title-stage max-w-7xl mx-auto px-5 sm:px-8"
           >
-            <button
-              type="button"
-              data-filter="all"
-              class="control-pill is-active px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
-            >
-              ALL (06)
-            </button>
-            <button
-              type="button"
-              data-filter="pharmacy"
-              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
-            >
-              PHARMACY &amp; HEALTHCARE
-            </button>
-            <button
-              type="button"
-              data-filter="biotech"
-              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
-            >
-              BIOTECHNOLOGY
-            </button>
-            <button
-              type="button"
-              data-filter="tech"
-              class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
-            >
-              TECHNOLOGY
-            </button>
-          </div>
-        </div>
-
-        <!-- Active Filter Status Bar -->
-        <div
-          class="exp-header-stagger py-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
-        >
-          <div class="flex flex-wrap items-center gap-3">
-            <span id="filterStatusText" aria-live="polite"
-              >SHOWING ALL 06 EXPERIENCES</span
-            >
-            <span
-              id="activeTagBadge"
-              class="hidden inline-flex items-center gap-2 px-2.5 py-1 border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#d4af37] text-[10px]"
-            >
-              <span>SKILL:</span>
-              <strong id="activeTagLabel"></strong>
-              <button
-                id="clearTagBtn"
-                type="button"
-                aria-label="Remove skill filter"
-                class="hover:text-white cursor-pointer"
-              >
-                ×
-              </button>
-            </span>
-          </div>
-          <button
-            id="resetFiltersBtn"
-            type="button"
-            class="hidden roll-trigger text-[#d4af37] cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em]"
-          >
-            <span class="roll-wrap">
-              <span class="roll-layer-1">[ RESET FILTERS ]</span>
-              <span class="roll-layer-2">[ RESET FILTERS ]</span>
-            </span>
-          </button>
-        </div>
-
-        <!-- MODE 1: SPOTLIGHT INTERACTIVE CAROUSEL -->
-        <div id="spotlightModeContainer" class="mt-6">
-          <div
-            id="spotlightViewport"
-            class="spotlight-viewport"
-            tabindex="0"
-            aria-label="Spotlight experience carousel. Use Left and Right arrow keys or drag to browse."
-          >
-            <div id="spotlightTrack" class="spotlight-track">
-              <!-- Rendered dynamically from EXPERIENCES -->
-            </div>
+            <h3 id="worksGiantTitleSr" class="sr-only">BlogHealth</h3>
+            <p
+              id="worksGiantTitle"
+              class="works-giant-title"
+              aria-hidden="true"
+            ></p>
           </div>
 
-          <!-- Spotlight Controls & Odometer HUD -->
+          <!-- Horizontal Infinite-Loop Track (z-index 10, overlaps bottom edge of title) -->
           <div
-            class="mt-8 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+            class="works-carousel-wrap w-full"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Selected Experiences"
           >
-            <div class="flex items-center gap-5">
-              <div
-                class="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-white"
-              >
-                <span
-                  id="spotlightActiveOdo"
-                  class="odometer text-[#d4af37]"
-                  data-odo-value="01"
-                ></span>
-                <span class="font-mono text-base text-[#6b7280]">—</span>
-                <span
-                  id="spotlightTotalOdo"
-                  class="odometer text-[#6b7280]"
-                  data-odo-value="06"
-                ></span>
+            <div
+              id="worksViewport"
+              class="works-viewport"
+              tabindex="0"
+              aria-label="Experience cards carousel. Drag, swipe, or use Left and Right arrow keys."
+            >
+              <div id="worksTrack" class="works-track">
+                <!-- Rendered dynamically from EXPERIENCES -->
               </div>
-              <span class="h-5 w-px bg-white/10"></span>
-              <p
-                class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6b7280]"
-              >
-                Drag, swipe, or use arrow keys to explore.
-              </p>
-            </div>
 
-            <div class="flex items-center gap-3 self-end sm:self-auto">
+              <!-- Circular 56px Double-Arrow Next Anchor on Right Edge of Active Card -->
               <div
-                id="spotlightDots"
-                class="hidden md:flex items-center gap-1.5 mr-2"
-              ></div>
-              <button
-                id="prevSlideBtn"
-                type="button"
-                aria-label="Previous experience"
-                class="roll-trigger w-11 h-11 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
+                id="worksNextAnchor"
+                class="works-next-anchor"
+                aria-hidden="false"
               >
-                <span class="roll-wrap">
-                  <span class="roll-layer-1">←</span>
-                  <span class="roll-layer-2">←</span>
-                </span>
-              </button>
-              <button
-                id="nextSlideBtn"
-                type="button"
-                aria-label="Next experience"
-                class="roll-trigger w-11 h-11 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
-              >
-                <span class="roll-wrap">
-                  <span class="roll-layer-1">→</span>
-                  <span class="roll-layer-2">→</span>
-                </span>
-              </button>
+                <button
+                  type="button"
+                  aria-label="Next experience"
+                  class="works-circle-btn"
+                >
+                  <span class="works-arrow-track" aria-hidden="true">
+                    <span class="works-arrow-1">→</span>
+                    <span class="works-arrow-2">→</span>
+                  </span>
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <!-- MODE 2: EDITORIAL INDEX LIST (ACCORDION ROWS) -->
-        <div id="indexModeContainer" class="hidden mt-4">
-          <div id="indexList" aria-label="Editorial experience index">
-            <!-- Rendered dynamically from EXPERIENCES -->
           </div>
         </div>
 
         <!-- EMPTY STATE FALLBACK -->
-        <div
-          id="emptyState"
-          class="hidden mt-8 editorial-surface p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-4"
-        >
-          <span
-            class="font-mono text-xs uppercase tracking-[0.22em] text-[#d4af37]"
-            >[ 00 MATCHES ]</span
+        <div id="emptyState" class="hidden max-w-7xl mx-auto px-5 sm:px-8 mt-8">
+          <div
+            class="editorial-surface p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-4"
           >
-          <h3 class="text-2xl font-bold tracking-tight text-white">
-            No matching experiences found
-          </h3>
-          <p class="text-sm text-[#d1d5db] max-w-md">
-            Try adjusting your category filter, skill tag, or search keywords to
-            restore the experience archive.
-          </p>
-          <button
-            id="emptyResetBtn"
-            type="button"
-            class="roll-trigger roll-btn-gold mt-2 px-6 py-3 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] cursor-pointer hover:bg-white transition-colors"
-          >
-            <span class="roll-wrap">
-              <span class="roll-layer-1">RESET ALL FILTERS</span>
-              <span class="roll-layer-2">RESET ALL FILTERS</span>
-            </span>
-          </button>
+            <span
+              class="font-mono text-xs uppercase tracking-[0.22em] text-[#d4af37]"
+              >[ 00 MATCHES ]</span
+            >
+            <h3 class="text-2xl font-bold tracking-tight text-white">
+              No matching experiences found
+            </h3>
+            <p class="text-sm text-[#d1d5db] max-w-md">
+              Try adjusting your category filter or skill tag to restore the
+              experience archive.
+            </p>
+            <button
+              id="emptyResetBtn"
+              type="button"
+              class="roll-trigger roll-btn-gold mt-2 px-6 py-3 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] cursor-pointer hover:bg-white transition-colors"
+            >
+              <span class="roll-wrap">
+                <span class="roll-layer-1">RESET ALL FILTERS</span>
+                <span class="roll-layer-2">RESET ALL FILTERS</span>
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -872,7 +802,9 @@
               class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-4"
             >
               <span class="mask-line"
-                ><span class="mask-inner footer-reveal">[ CONNECT ]</span></span
+                ><span class="mask-inner footer-reveal"
+                  >[ 04 / CONNECT ]</span
+                ></span
               >
             </div>
             <h2
@@ -982,13 +914,6 @@
           id="footerMetaBar"
           class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
         >
-          <a href="index.html" class="roll-trigger text-[#d1d5db]">
-            <span class="roll-wrap">
-              <span class="roll-layer-1">← Back to Home</span>
-              <span class="roll-layer-2">← Back to Home</span>
-            </span>
-          </a>
-
           <div class="flex items-center gap-5">
             <span>© 2026 Muhamad Fikri Nabawi</span>
             <button
@@ -1005,6 +930,42 @@
         </div>
       </footer>
     </main>
+
+    <!-- Slide-Over Experience Detail Modal -->
+    <div
+      id="experienceDetailModal"
+      class="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailModalTitle"
+      aria-hidden="true"
+      data-lenis-prevent
+    >
+      <div id="detailModalBackdrop" class="detail-modal-backdrop"></div>
+      <div class="detail-modal-panel p-6 sm:p-8 flex flex-col gap-6">
+        <div
+          class="flex items-center justify-between gap-4 pb-4 border-b border-white/[0.08]"
+        >
+          <span
+            class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37]"
+          >
+            [ PROJECT DETAILS ]
+          </span>
+          <button
+            id="detailModalCloseBtn"
+            type="button"
+            aria-label="Close experience details"
+            class="roll-trigger px-3.5 py-2 border border-white/15 hover:border-[#d4af37]/60 bg-white/[0.03] text-white font-mono text-[11px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+          >
+            <span class="roll-wrap">
+              <span class="roll-layer-1">[ CLOSE × ]</span>
+              <span class="roll-layer-2">[ CLOSE × ]</span>
+            </span>
+          </button>
+        </div>
+        <div id="detailModalBody" class="flex-1"></div>
+      </div>
+    </div>
 
     <!-- Copy Email Toast -->
     <div
@@ -1027,8 +988,9 @@
     <script src="js/experience/navbar.js" defer></script>
     <script src="js/experience/menu-overlay.js" defer></script>
     <script src="js/experience/showcase-state.js" defer></script>
-    <script src="js/experience/spotlight-carousel.js" defer></script>
-    <script src="js/experience/index-accordion.js" defer></script>
+    <script src="js/experience/card-distortion.js" defer></script>
+    <script src="js/experience/detail-panel.js" defer></script>
+    <script src="js/experience/works-carousel.js" defer></script>
     <script src="js/experience/showcase.js" defer></script>
     <script src="js/experience/app.js" defer></script>
   </body>

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>My Experience — Muhamad Fikri Nabawi</title>
     <meta
       name="description"
@@ -417,13 +418,13 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="top" class="relative z-10 pt-16 md:pt-20">
+    <main id="top" class="relative z-10 pt-5 md:pt-20">
       <!-- ==================== EDITORIAL HERO & METADATA STRIP ==================== -->
       <section
         class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24"
       >
         <!-- Main Hero Headline Block -->
-        <div class="pt-12 sm:pt-20 md:pt-24 pb-8">
+        <div class="pt-5 15:pt-20 md:pt-15 pb-8">
           <div class="mb-6">
             <span class="mask-line">
               <span
@@ -453,34 +454,14 @@
           >
             <div class="lg:col-span-8">
               <p
+                id="aboutDesc"
                 class="text-lg sm:text-2xl md:text-[1.65rem] leading-[1.45] font-light text-[#d1d5db] max-w-3xl"
               >
-                <span class="mask-line">
-                  <span class="mask-inner hero-reveal"
-                    >A background in pharmaceutical education, with a strong
-                    interest in enhancing knowledge and skills in the fields of
-                    clinical pharmaceutics, drug development, biotechnology, as
-                    well as technology and artificial intelligence.</span
-                  >
-                </span>
+                A background in pharmaceutical education, with a strong interest
+                in enhancing knowledge and skills in the fields of clinical
+                pharmaceutics, drug development, biotechnology, as well as
+                technology and artificial intelligence.
               </p>
-            </div>
-
-            <div
-              class="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-4"
-            >
-              <div class="hero-cta-stagger">
-                <a
-                  href="#experiences"
-                  data-scroll-to="#experiences"
-                  class="roll-trigger roll-btn-gold px-6 py-3.5 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white transition-colors"
-                >
-                  <span class="roll-wrap">
-                    <span class="roll-layer-1">EXPLORE ARCHIVE ↓</span>
-                    <span class="roll-layer-2">EXPLORE ARCHIVE ↓</span>
-                  </span>
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -526,7 +507,7 @@
             <div
               class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
             >
-              <span class="mask-line"
+              <span class="block"
                 ><span class="mask-inner pillar-reveal"
                   >[ 02 / CORE PILLARS ]</span
                 ></span
@@ -535,7 +516,7 @@
             <h2
               class="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-white leading-tight"
             >
-              <span class="mask-line">
+              <span class="block">
                 <span class="mask-inner pillar-reveal"
                   >Multidisciplinary
                   <span class="font-serif italic font-semibold text-[#d4af37]"
@@ -549,6 +530,7 @@
 
         <!-- 4-Column Interactive Editorial Grid -->
         <div
+          id="pillarStack"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
         >
           <!-- Pillar 01 -->
@@ -594,7 +576,7 @@
               <div class="text-3xl sm:text-4xl font-bold text-white/90">
                 <span
                   class="odometer pillar-odo"
-                  data-target="03"
+                  data-target="02"
                   data-odo-value="00"
                 ></span>
               </div>
@@ -628,56 +610,33 @@
         class="works-stage w-full py-16 sm:py-24 border-t border-white/[0.08]"
       >
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
-          <!-- Top Row: Heading & Dynamic Odometer Counter -->
-          <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]"
-          >
-            <div>
-              <div
-                class="exp-header-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-3"
-              >
-                [ 03 / EXPERIENCE ARCHIVE ]
-              </div>
-              <h2
-                class="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-white leading-tight"
-              >
-                <span class="mask-line">
-                  <span class="mask-inner exp-title-reveal"
-                    >Selected
-                    <span class="font-serif italic font-semibold text-[#d4af37]"
-                      >Experiences</span
-                    ></span
-                  >
-                </span>
-              </h2>
-            </div>
-
-            <!-- Right-Aligned Dynamic Odometer Counter -->
+          <!-- Top Row: Heading -->
+          <div class="pb-6 border-b border-white/[0.08]">
             <div
-              class="exp-header-stagger works-counter flex items-baseline gap-2 text-2xl sm:text-3xl font-bold text-white shrink-0"
+              class="block exp-header-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-4 sm:mb-5"
             >
-              <span
-                id="worksActiveOdo"
-                class="odometer text-[#d4af37]"
-                data-target="01"
-                data-odo-value="00"
-              ></span>
-              <span class="font-mono text-base text-[#6b7280]">—</span>
-              <span
-                id="worksTotalOdo"
-                class="odometer text-[#6b7280]"
-                data-target="04"
-                data-odo-value="00"
-              ></span>
+              [ 03 / EXPERIENCE ARCHIVE ]
             </div>
+            <h2
+              class="text-[clamp(1.75rem,6vw,3.75rem)] sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-white leading-tight whitespace-nowrap"
+            >
+              <span class="mask-line">
+                <span class="mask-inner exp-title-reveal whitespace-nowrap"
+                  >Selected
+                  <span class="font-serif italic font-semibold text-[#d4af37]"
+                    >Experiences</span
+                  ></span
+                >
+              </span>
+            </h2>
           </div>
 
-          <!-- Category Filter Chips & Status Live Region -->
+          <!-- Category Filter Chips (Single Line) & Status Live Region -->
           <div
-            class="exp-header-stagger py-6 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+            class="exp-header-stagger py-5 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3"
           >
             <div
-              class="flex flex-wrap items-center gap-2"
+              class="filter-row-scroll flex flex-nowrap items-center gap-1 sm:gap-2 overflow-x-auto pb-1 lg:pb-0"
               id="categoryFilters"
               role="group"
               aria-label="Filter experiences by category"
@@ -685,28 +644,28 @@
               <button
                 type="button"
                 data-filter="all"
-                class="control-pill is-active px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                class="control-pill is-active px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
                 ALL (04)
               </button>
               <button
                 type="button"
                 data-filter="pharmacy"
-                class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
                 PHARMACY &amp; HEALTHCARE
               </button>
               <button
                 type="button"
                 data-filter="biotech"
-                class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
                 BIOTECHNOLOGY
               </button>
               <button
                 type="button"
                 data-filter="tech"
-                class="control-pill px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
+                class="control-pill px-1.5 py-1 sm:px-2.5 sm:py-1.5 font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.04em] sm:tracking-[0.11em] whitespace-nowrap shrink-0"
               >
                 TECHNOLOGY
               </button>
@@ -750,9 +709,16 @@
         <!-- Carousel Stage -->
         <div id="worksStageWrap" class="mt-8 sm:mt-12">
           <!-- Giant Backdrop Title (Behind Cards: z-index 1) -->
-          <div id="worksTitleStage" class="works-title-stage max-w-7xl mx-auto px-5 sm:px-8">
+          <div
+            id="worksTitleStage"
+            class="works-title-stage max-w-7xl mx-auto px-5 sm:px-8"
+          >
             <h3 id="worksGiantTitleSr" class="sr-only">BlogHealth</h3>
-            <p id="worksGiantTitle" class="works-giant-title" aria-hidden="true"></p>
+            <p
+              id="worksGiantTitle"
+              class="works-giant-title"
+              aria-hidden="true"
+            ></p>
           </div>
 
           <!-- Horizontal Infinite-Loop Track (z-index 10, overlaps bottom edge of title) -->
@@ -773,7 +739,11 @@
               </div>
 
               <!-- Circular 56px Double-Arrow Next Anchor on Right Edge of Active Card -->
-              <div id="worksNextAnchor" class="works-next-anchor" aria-hidden="false">
+              <div
+                id="worksNextAnchor"
+                class="works-next-anchor"
+                aria-hidden="false"
+              >
                 <button
                   type="button"
                   aria-label="Next experience"
@@ -787,135 +757,10 @@
               </div>
             </div>
           </div>
-
-          <!-- Two-Column Detail Block & Bottom Hairline Divider -->
-          <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-10 sm:mt-14">
-            <div
-              id="worksDetailsSwap"
-              class="works-details-swap grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-white/[0.08] items-end"
-            >
-              <!-- Left Column: Category, 3-Line Description, Rectangular Action CTAs -->
-              <div class="lg:col-span-7 flex flex-col gap-5">
-                <div class="flex items-center justify-between gap-4">
-                  <span
-                    id="worksDetailCategory"
-                    class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d4af37]"
-                  >
-                    Biotechnology
-                  </span>
-
-                  <div class="flex items-center gap-2">
-                    <button
-                      id="worksPrevBtn"
-                      type="button"
-                      aria-label="Previous experience"
-                      class="roll-trigger w-9 h-9 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
-                    >
-                      <span class="roll-wrap">
-                        <span class="roll-layer-1">←</span>
-                        <span class="roll-layer-2">←</span>
-                      </span>
-                    </button>
-                    <button
-                      id="worksNextBtn"
-                      type="button"
-                      aria-label="Next experience"
-                      class="roll-trigger w-9 h-9 border border-white/[0.12] hover:border-[#d4af37]/60 bg-white/[0.025] text-white cursor-pointer"
-                    >
-                      <span class="roll-wrap">
-                        <span class="roll-layer-1">→</span>
-                        <span class="roll-layer-2">→</span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                <p
-                  id="worksDetailSummary"
-                  class="text-base sm:text-xl font-light text-[#d1d5db] leading-relaxed line-clamp-3 max-w-2xl"
-                ></p>
-
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    id="worksProjectDetailsBtn"
-                    type="button"
-                    class="roll-trigger roll-btn-gold px-6 py-3.5 bg-[#d4af37] text-[#0d1321] font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white transition-colors cursor-pointer"
-                  >
-                    <span class="roll-wrap">
-                      <span class="roll-layer-1">PROJECT DETAILS</span>
-                      <span class="roll-layer-2">PROJECT DETAILS</span>
-                    </span>
-                  </button>
-
-                  <a
-                    id="worksExternalBtn"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hidden roll-trigger px-5 py-3.5 border border-white/[0.14] hover:border-[#d4af37]/60 bg-white/[0.025] text-white font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-                  >
-                    <span class="roll-wrap">
-                      <span class="roll-layer-1">VISIT BLOG ↗</span>
-                      <span class="roll-layer-2">VISIT BLOG ↗</span>
-                    </span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Right Column: Two Large Figures (Timeline & Organization) -->
-              <div
-                class="lg:col-span-5 grid grid-cols-2 gap-6 sm:gap-8 lg:pl-8 lg:border-l lg:border-white/[0.08]"
-              >
-                <div>
-                  <div
-                    class="text-2xl sm:text-4xl font-black tracking-tight text-white flex flex-wrap items-baseline gap-1.5"
-                  >
-                    <span
-                      id="worksPeriodStart"
-                      class="odometer odometer--slow works-figure-slot text-white"
-                      data-odo-value="2023"
-                    ></span>
-                    <span
-                      id="worksPeriodDash"
-                      class="font-mono text-lg text-[#d4af37]"
-                      >—</span
-                    >
-                    <span
-                      id="worksPeriodEnd"
-                      class="odometer odometer--slow works-figure-slot text-[#d4af37]"
-                      data-odo-value="Present"
-                    ></span>
-                  </div>
-                  <div
-                    class="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280]"
-                  >
-                    TIMELINE
-                  </div>
-                </div>
-
-                <div>
-                  <div
-                    id="worksOrgValue"
-                    class="text-xl sm:text-3xl font-black tracking-tight text-white leading-tight break-words"
-                  >
-                    BlogHealth
-                  </div>
-                  <div
-                    class="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b7280]"
-                  >
-                    ORGANIZATION
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- EMPTY STATE FALLBACK -->
-        <div
-          id="emptyState"
-          class="hidden max-w-7xl mx-auto px-5 sm:px-8 mt-8"
-        >
+        <div id="emptyState" class="hidden max-w-7xl mx-auto px-5 sm:px-8 mt-8">
           <div
             class="editorial-surface p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-4"
           >
@@ -957,7 +802,9 @@
               class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#d4af37] mb-4"
             >
               <span class="mask-line"
-                ><span class="mask-inner footer-reveal">[ CONNECT ]</span></span
+                ><span class="mask-inner footer-reveal"
+                  >[ 04 / CONNECT ]</span
+                ></span
               >
             </div>
             <h2
@@ -1067,13 +914,6 @@
           id="footerMetaBar"
           class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]"
         >
-          <a href="index.html" class="roll-trigger text-[#d1d5db]">
-            <span class="roll-wrap">
-              <span class="roll-layer-1">← Back to Home</span>
-              <span class="roll-layer-2">← Back to Home</span>
-            </span>
-          </a>
-
           <div class="flex items-center gap-5">
             <span>© 2026 Muhamad Fikri Nabawi</span>
             <button

@@ -29,20 +29,8 @@
         const giantTitleSr = document.getElementById('worksGiantTitleSr');
         const titleStage = document.getElementById('worksTitleStage');
         const nextAnchor = document.getElementById('worksNextAnchor');
-        const prevBtn = document.getElementById('worksPrevBtn');
-        const nextBtn = document.getElementById('worksNextBtn');
         const activeOdo = document.getElementById('worksActiveOdo');
         const totalOdo = document.getElementById('worksTotalOdo');
-
-        const detailsWrap = document.getElementById('worksDetailsSwap');
-        const detailCategory = document.getElementById('worksDetailCategory');
-        const detailSummary = document.getElementById('worksDetailSummary');
-        const detailProjectBtn = document.getElementById('worksProjectDetailsBtn');
-        const detailExternalBtn = document.getElementById('worksExternalBtn');
-        const detailPeriodStart = document.getElementById('worksPeriodStart');
-        const detailPeriodDash = document.getElementById('worksPeriodDash');
-        const detailPeriodEnd = document.getElementById('worksPeriodEnd');
-        const detailOrg = document.getElementById('worksOrgValue');
 
         if (!viewport || !track) return;
 
@@ -54,11 +42,11 @@
         let currentX = 0;
         let targetX = 0;
         let prevX = 0;
+        let startTrackX = 0;
         let rafId = null;
         let isInView = false;
         let isDragging = false;
         let wheelSnapTimer = null;
-        let detailSwapTl = null;
         let titleRollTl = null;
         let lastTitleText = '';
 
@@ -207,10 +195,12 @@
                 currentX -= setWidth;
                 targetX -= setWidth;
                 prevX -= setWidth;
+                startTrackX -= setWidth;
             } else if (currentX < minPrimaryX - stepWidth * 0.5) {
                 currentX += setWidth;
                 targetX += setWidth;
                 prevX += setWidth;
+                startTrackX += setWidth;
             }
         }
 
@@ -271,7 +261,16 @@
             }
         }
 
+        function ensureInView() {
+            if (isInView || !sectionEl) return;
+            const rect = sectionEl.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                isInView = true;
+            }
+        }
+
         function startRaf() {
+            ensureInView();
             if (rafId === null && isInView && isLoopingEnabled()) {
                 rafId = requestAnimationFrame(tick);
             }
@@ -362,83 +361,14 @@
             });
         }
 
-        function updateDetailContent(item) {
-            if (!item) return;
-            if (detailCategory) detailCategory.textContent = item.categoryLabel;
-            if (detailSummary) detailSummary.innerHTML = item.summary;
-            if (detailOrg) detailOrg.textContent = item.displayOrg;
-
-            if (detailExternalBtn) {
-                if (item.externalUrl) {
-                    detailExternalBtn.href = item.externalUrl;
-                    detailExternalBtn.classList.remove('hidden');
-                    const l1 = detailExternalBtn.querySelector('.roll-layer-1');
-                    const l2 = detailExternalBtn.querySelector('.roll-layer-2');
-                    if (l1) l1.textContent = item.externalLabel;
-                    if (l2) l2.textContent = item.externalLabel;
-                } else {
-                    detailExternalBtn.classList.add('hidden');
-                }
-            }
-
-            if (detailPeriodStart) app.odometer.set(detailPeriodStart, item.periodStart, true);
-            if (detailPeriodDash) detailPeriodDash.classList.toggle('hidden', !item.periodEnd);
-            if (detailPeriodEnd) app.odometer.set(detailPeriodEnd, item.periodEnd || '', true);
-        }
-
-        function animateDetails(item, immediate = false) {
-            if (!item) return;
-            const { prefersReducedMotion, hasGsap } = app.motion;
-
-            if (detailSwapTl) {
-                detailSwapTl.kill();
-                detailSwapTl = null;
-            }
-
-            if (immediate || prefersReducedMotion || !hasGsap || !detailsWrap) {
-                updateDetailContent(item);
-                if (detailsWrap) {
-                    detailsWrap.style.opacity = '1';
-                    detailsWrap.style.transform = 'none';
-                    detailsWrap.style.filter = 'none';
-                }
-                return;
-            }
-
-            detailSwapTl = gsap.timeline();
-            detailSwapTl
-                .to(detailsWrap, {
-                    opacity: 0,
-                    y: -8,
-                    filter: 'blur(4px)',
-                    duration: 0.25,
-                    ease: 'power2.in',
-                })
-                .call(() => updateDetailContent(item))
-                .fromTo(
-                    detailsWrap,
-                    { opacity: 0, y: 16, filter: 'blur(6px)' },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        filter: 'blur(0px)',
-                        duration: 0.5,
-                        delay: 0.15,
-                        ease: 'power3.out',
-                        clearProps: 'transform,filter',
-                    }
-                );
-        }
-
         function onActiveItemChange(animate = true) {
             const item = items[activeIndex];
             if (!item) return;
             const activeStr = String(activeIndex + 1).padStart(2, '0');
             const totalStr = String(items.length).padStart(2, '0');
-            app.odometer.set(activeOdo, activeStr);
-            app.odometer.set(totalOdo, totalStr);
+            if (activeOdo) app.odometer.set(activeOdo, activeStr);
+            if (totalOdo) app.odometer.set(totalOdo, totalStr);
             animateGiantTitle(item.shortTitle, !animate);
-            animateDetails(item, !animate);
         }
 
         function goToStep(delta) {
@@ -489,18 +419,8 @@
             viewport.classList.toggle('is-static', !loop);
             track.classList.toggle('is-centered-static', !loop);
 
-            // Edge cases: <= 2 items disable looping/cloning & next/prev controls; 1 item hides controls
+            // Edge cases: <= 2 items disable looping/cloning & next anchor
             if (nextAnchor) nextAnchor.classList.toggle('hidden', !loop);
-            if (prevBtn) {
-                prevBtn.disabled = !loop;
-                prevBtn.classList.toggle('hidden', items.length <= 1);
-                prevBtn.classList.toggle('opacity-35', !loop);
-            }
-            if (nextBtn) {
-                nextBtn.disabled = !loop;
-                nextBtn.classList.toggle('hidden', items.length <= 1);
-                nextBtn.classList.toggle('opacity-35', !loop);
-            }
 
             if (loop) {
                 // Measure single-card width first, then compute clones dynamically for ultrawide screens
@@ -543,10 +463,11 @@
         let activePointerId = null;
         let startX = 0;
         let startY = 0;
-        let startTrackX = 0;
         let hasDragged = false;
         let gestureLock = null;
         let downSlideEl = null;
+
+        viewport.addEventListener('dragstart', (e) => e.preventDefault());
 
         viewport.addEventListener('pointerdown', (e) => {
             if (e.button && e.button !== 0) return;
@@ -632,16 +553,8 @@
             { passive: false }
         );
 
-        if (prevBtn) prevBtn.addEventListener('click', () => goToStep(-1));
-        if (nextBtn) nextBtn.addEventListener('click', () => goToStep(1));
         const anchorBtn = nextAnchor ? nextAnchor.querySelector('button') : null;
         if (anchorBtn) anchorBtn.addEventListener('click', () => goToStep(1));
-
-        if (detailProjectBtn) {
-            detailProjectBtn.addEventListener('click', () => {
-                app.detailPanel.open(items[activeIndex], detailProjectBtn);
-            });
-        }
 
         // Viewport visibility observer to pause rAF when off-screen
         if ('IntersectionObserver' in window && sectionEl) {

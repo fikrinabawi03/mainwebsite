@@ -1,79 +1,98 @@
 /* Glass Surfaces & Hairlines */
 .editorial-surface {
-    background: var(--surface-glass);
-    background-image: linear-gradient(
-        180deg,
-        rgba(18, 26, 46, 0.55) 0%,
-        rgba(13, 19, 33, 0.35) 100%
-    );
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-hairline);
-    transition:
-        border-color 0.35s var(--ease-expo),
-        background-color 0.35s ease;
+  background: var(--surface-glass);
+  background-image: linear-gradient(
+    180deg,
+    rgba(18, 26, 46, 0.55) 0%,
+    rgba(13, 19, 33, 0.35) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  transition:
+    border-color 0.35s var(--ease-expo),
+    background-color 0.35s ease;
 }
 
 .editorial-surface:hover {
-    border-color: var(--border-hover);
+  border-color: var(--border-hover);
 }
 
 /* Core Pillar Card with Mouse Spotlight Glow */
 .pillar-card {
-    position: relative;
-    overflow: hidden;
-    background: rgba(18, 26, 46, 0.48);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-hairline);
-    border-top: none;
-    transition:
-        border-color 0.35s var(--ease-expo),
-        background-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  background: rgba(18, 26, 46, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  border-top: none;
+  transition:
+    border-color 0.35s var(--ease-expo),
+    background-color 0.35s ease;
 }
 
 .pillar-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        360px circle at var(--spot-x, 50%) var(--spot-y, 20%),
-        rgba(212, 175, 55, 0.12),
-        transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+    rgba(212, 175, 55, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .pillar-card:hover::before {
-    opacity: 1;
+  opacity: 1;
 }
 
 .pillar-card:hover {
-    border-color: var(--border-hover);
-    background: rgba(18, 26, 46, 0.72);
+  border-color: var(--border-hover);
+  background: rgba(18, 26, 46, 0.72);
 }
 
 .pillar-hairline {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        var(--accent) 0%,
-        rgba(255, 255, 255, 0.14) 100%
-    );
-    transform-origin: left center;
-    transform: scaleX(0);
-    will-change: transform;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pillar-hairline,
-    #pillarsTopHairline {
-        transform: scaleX(1) !important;
-    }
+  .pillar-hairline,
+  #pillarsTopHairline {
+    transform: scaleX(1) !important;
+  }
+}
+
+#pillars {
+  overflow-x: clip;
+}
+
+#pillarStack.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+#pillarStack.is-stacked > .pillar-card {
+  grid-area: 1 / 1;
+}
+
+/* card kedua harus solid supaya card pertama tidak tembus */
+#pillarStack.is-stacked > .pillar-card:nth-of-type(2) {
+  background: #121a2e;
 }

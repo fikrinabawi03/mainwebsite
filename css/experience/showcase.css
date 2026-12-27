@@ -178,6 +178,12 @@
     height: 100%;
 }
 
+.works-card-layer img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
 .works-card-rgb {
     pointer-events: none;
     mix-blend-mode: screen;
@@ -343,12 +349,12 @@
 }
 
 .works-arrow-2 {
-    transform: translateX(-150%);
+    transform: translateX(-220%);
 }
 
 .works-circle-btn:hover .works-arrow-1,
 .works-circle-btn:focus-visible .works-arrow-1 {
-    transform: translateX(150%);
+    transform: translateX(220%);
 }
 
 .works-circle-btn:hover .works-arrow-2,
@@ -356,14 +362,14 @@
     transform: translateX(0%);
 }
 
-/* Two-Column Details Block */
-.works-details-swap {
-    will-change: transform, opacity, filter;
+/* Single-Line Filter Row Scroll Hide */
+.filter-row-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-.works-figure-slot {
-    font-variant-numeric: tabular-nums;
-    min-width: 4.5rem;
+.filter-row-scroll::-webkit-scrollbar {
+    display: none;
 }
 
 /* Filter & Control Pills */

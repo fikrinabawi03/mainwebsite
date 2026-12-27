@@ -16,7 +16,6 @@
             '.exp-header-stagger',
             '#worksTitleStage',
             '#worksTrack .works-slide',
-            '#worksDetailsSwap',
             '.footer-reveal',
             '.footer-card-stagger',
             '#footerMetaBar',
